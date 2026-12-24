@@ -1,4 +1,4 @@
-"""Create demo accounts for the final presentation (one per role). Safe to run twice.
+"""Create sample accounts for trying the app locally (one per role). Safe to run twice.
 
     python -m app.scripts.seed_demo                      # prompts for one shared password
     DEMO_PASSWORD=... python -m app.scripts.seed_demo    # non-interactive (Docker, CI)

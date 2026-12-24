@@ -4,7 +4,7 @@ This covers how an image becomes a grade and a heatmap, and the decisions behind
 for training are in [ml/README.md](../ml/README.md).
 
 The code is split in two on purpose. `ml/` is everything needed to train and evaluate a model;
-it is only run by us, usually on a Kaggle GPU. `backend/app/ai/` is the small part that runs
+it runs offline, usually on a Kaggle GPU. `backend/app/ai/` is the small part that runs
 inside the web app. The only things passed from one to the other are the weights file
 (`best.pt`) and `model_card.json`.
 
@@ -31,8 +31,8 @@ bad in the app.
 Training adds random flips, rotations up to 20 degrees and small brightness/contrast changes. These
 are applied only to training images, never at evaluation or in the app.
 
-We have not added fundus-specific steps such as cropping the black border or Ben Graham's
-contrast normalisation. If experiments show they help, they must be added to both
+No fundus-specific steps, such as cropping the black border or Ben Graham's contrast
+normalisation, have been added yet. If experiments show they help, they must be added to both
 `ml/retinasense_ml/transforms.py` and `backend/app/ai/preprocessing.py`.
 
 ## Model
@@ -47,8 +47,8 @@ Training (`ml/train.py`):
 - AdamW, learning rate 3e-4 with cosine decay, batch size 32.
 - Cross-entropy weighted by inverse class frequency, because DR datasets are dominated by
   grade 0.
-- After each epoch we measure quadratic weighted kappa on the validation set and keep the best
-  epoch. Kappa suits graded labels: predicting Mild for a Moderate image is penalised less than
+- After each epoch, quadratic weighted kappa is measured on the validation set and the best
+  epoch is kept. Kappa suits graded labels: predicting Mild for a Moderate image is penalised less than
   predicting No DR.
 - Training stops early if kappa has not improved for 4 epochs.
 
@@ -92,8 +92,8 @@ The predictor is created once when the backend starts.
    colour map, and blended with the photo (40% heatmap, 60% photo) for the overlay.
 
 Red and yellow areas are where the evidence for the predicted grade came from. Because the map
-starts at 7x7 it is coarse; it points at regions, it does not outline individual lesions. We
-should say this whenever we show it.
+starts at 7x7 it is coarse; it points at regions, it does not outline individual lesions. Keep
+that in mind whenever the heatmap is shown.
 
 The model is shared between requests and Grad-CAM attaches hooks to it, so prediction and
 Grad-CAM each hold a lock while they run.

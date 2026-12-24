@@ -64,4 +64,3 @@ docs/           setup, architecture, database, API, AI pipeline, testing
 | [docs/ai-pipeline.md](docs/ai-pipeline.md) | working on preprocessing, the model or Grad-CAM |
 | [ml/README.md](ml/README.md) | training and evaluating the model |
 | [docs/testing.md](docs/testing.md) | running tests, or adding new ones |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | before your first commit |

@@ -8,7 +8,7 @@ This file is the how-to.
 
 | File | What it does |
 | --- | --- |
-| `prepare_labels.py` | converts a dataset's label file into our format: `image,label,patient_id` |
+| `prepare_labels.py` | converts a dataset's label file into the format the scripts use: `image,label,patient_id` |
 | `split_data.py` | makes the fixed train/validation/test split and prints the class counts |
 | `train.py` | fine-tunes EfficientNet-B0 and saves `best.pt`, `model_card.json`, `history.csv` |
 | `evaluate.py` | scores the model on the test split; writes `results/<run>/` |
@@ -47,7 +47,7 @@ Training on a CPU takes far too long for a real dataset, so use a GPU. The easie
 is Kaggle: upload this folder as a Kaggle dataset, open `notebooks/train_on_kaggle.ipynb`,
 switch the accelerator to GPU and run the cells in order.
 
-Our suggested starting dataset is APTOS 2019 Blindness Detection on Kaggle: about 3,700 fundus
+A good starting dataset is APTOS 2019 Blindness Detection on Kaggle: about 3,700 fundus
 images graded 0-4. You have to join that Kaggle competition before its data can be used. It
 has no patient ids, so the split cannot keep a patient's two eyes together; note that in
 `DATASET_CARD.md`. EyePACS (Kaggle Diabetic Retinopathy Detection, 2015) is much larger and
