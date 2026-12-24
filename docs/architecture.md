@@ -53,7 +53,8 @@ sends them back to their own dashboard; the backend refuses the request anyway.
    short side. Nothing reaches the model until these checks pass.
 3. The file is saved under a random name (`u<user id>_<uuid>.jpg`), so two users can never
    overwrite each other's images.
-4. The image is resized to 224x224 and normalised the same way as in training.
+4. The black border is cropped, and the image is resized and normalised the same way as in
+   training. `model_card.json` sets the image size: 300x300 for EfficientNet-B3.
 5. The model returns five probabilities. The highest one is the predicted grade.
 6. Grad-CAM is computed for that grade and saved as two PNGs, a heatmap and an overlay.
 7. The image record, prediction, five probability rows and the Grad-CAM record are committed

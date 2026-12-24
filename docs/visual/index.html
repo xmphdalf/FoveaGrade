@@ -209,8 +209,8 @@ svg .e{text-anchor:end}
      <g class="scan"><rect x="60" y="195" width="340" height="30" fill="url(#gScan)"/></g>
     </g>
     <g font-size="20">
-     <rect x="8" y="22" width="122" height="36" rx="18" fill="var(--panel2)" stroke="var(--line)"/><text x="69" y="46" class="m" style="font-size:18px">224 x 224</text>
-     <rect x="300" y="40" width="152" height="36" rx="18" fill="var(--panel2)" stroke="var(--line)"/><text x="376" y="64" class="m" style="font-size:18px">EfficientNet-B0</text>
+     <rect x="8" y="22" width="122" height="36" rx="18" fill="var(--panel2)" stroke="var(--line)"/><text x="69" y="46" class="m" style="font-size:18px">300 x 300</text>
+     <rect x="300" y="40" width="152" height="36" rx="18" fill="var(--panel2)" stroke="var(--line)"/><text x="376" y="64" class="m" style="font-size:18px">EfficientNet-B3</text>
      <rect x="14" y="356" width="120" height="36" rx="18" fill="var(--panel2)" stroke="var(--line)"/><text x="74" y="380" class="m" style="font-size:18px">Grad-CAM</text>
      <rect x="290" y="352" width="160" height="36" rx="18" fill="var(--f)"/><text x="370" y="376" class="m dk" style="font-size:18px">5 grades, 0 to 4</text>
     </g>
@@ -226,10 +226,10 @@ svg .e{text-anchor:end}
   <div class="sgrid">
    <div class="railbox"><ol class="rail">
     <li><button type="button" data-c="APTOS 2019: about 3,700 eye photos, each graded 0 to 4. About half are 'No DR'.">Dataset</button></li>
-    <li><button type="button" data-c="One fixed 70 / 15 / 15 split, balanced by grade, reused by every run." data-n="When patient ids exist (EyePACS has them, APTOS doesn't), both eyes of a patient go to the same set.">Split</button></li>
-    <li><button type="button" data-c="Every photo becomes RGB, 224 x 224, scaled to 0-1 and normalised with ImageNet's mean and spread.">Preprocess</button></li>
+    <li><button type="button" data-c="Exact duplicates are removed. Then one fixed 70 / 15 / 15 split, balanced by grade, is reused by every run." data-n="When patient ids exist (EyePACS has them, APTOS doesn't), both eyes of a patient go to the same set.">Split</button></li>
+    <li><button type="button" data-c="The black border is cropped. Every photo becomes RGB, 300 x 300, scaled to 0-1 and normalised with ImageNet's mean and spread.">Preprocess</button></li>
     <li><button type="button" data-c="Training copies get random flips, turns up to 20 degrees and lighting changes. Never at test time or in the app.">Augment</button></li>
-    <li><button type="button" data-c="EfficientNet-B0 with ImageNet weights. Its 1000-class head is swapped for dropout and a 5-grade output." data-t="4200">Model</button></li>
+    <li><button type="button" data-c="EfficientNet-B3 with ImageNet weights. Its 1000-class head is swapped for dropout and a 5-grade output." data-n="The smaller EfficientNet-B0 (224 x 224) is trained the same way as a baseline." data-t="4200">Model</button></li>
     <li><button type="button" data-c="Two warm-up epochs train only the new head. Then the whole network learns." data-n="AdamW, learning rate 3e-4 with cosine decay, batch size 32." data-t="4600">Fine-tune</button></li>
     <li><button type="button" data-c="Rare grades weigh more in the loss, so answering 'No DR' every time doesn't pay off." data-t="4200">Weighted loss</button></li>
     <li><button type="button" data-c="Kappa on the validation set after every epoch. The best epoch is saved; 4 epochs without gain stop training." data-n="Illustrative curve: no model has been trained yet. Kappa punishes near misses (Mild for Moderate) less than far ones." data-t="5200">Validate</button></li>
@@ -276,7 +276,7 @@ svg .e{text-anchor:end}
       <text class="s m" x="74" y="206">any size</text>
       <path class="draw" pathLength="1" d="M138 128H164" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)" style="--d:.2s"/>
       <g class="pop" style="--d:.4s"><rect x="172" y="73" width="110" height="110" fill="#000"/><use href="#eye" x="172" y="73" width="110" height="110"/><rect x="172" y="73" width="110" height="110" fill="url(#px)"/><rect x="172" y="73" width="110" height="110" fill="none" stroke="var(--acc)" stroke-width="2"/></g>
-      <text class="l m fade" style="--d:.7s" x="227" y="62">224 x 224</text>
+      <text class="l m fade" style="--d:.7s" x="227" y="62">300 x 300</text>
       <text class="s m fade" style="--d:.7s" x="227" y="206">RGB</text>
       <path class="draw" pathLength="1" d="M288 128H304" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)" style="--d:.9s"/>
       <g class="fly" style="--x:-24px;--o:0;--d:1s"><rect x="310" y="86" width="60" height="60" fill="#e0443a" fill-opacity=".85"/></g>
@@ -297,7 +297,7 @@ svg .e{text-anchor:end}
      </g>
      <!-- T5 model -->
      <g class="st">
-      <text class="h m fade" x="200" y="26">EfficientNet-B0, ImageNet weights</text>
+      <text class="h m fade" x="200" y="26">EfficientNet-B3, ImageNet weights</text>
       <g class="fade"><rect x="14" y="104" width="44" height="44" fill="#000"/><use href="#eye" x="14" y="104" width="44" height="44"/></g>
       <path d="M58 126H274" stroke="var(--line)" stroke-width="2"/>
       <rect class="pop" style="--d:.2s" x="72" y="51" width="20" height="150" rx="3" fill="url(#gB)"/>
@@ -412,7 +412,7 @@ svg .e{text-anchor:end}
     <li><button type="button" data-c="A user drops in a fundus photo. It goes to the API with their token. Only the User role can upload.">Upload</button></li>
     <li><button type="button" data-c="Type, size, a real readable image, at least 224 px. Fail any one and the user gets a clear message, and the model never sees it." data-t="4200">Checks</button></li>
     <li><button type="button" data-c="Stored under a random name in private storage. It's never served straight to the web.">Save photo</button></li>
-    <li><button type="button" data-c="Resized and normalised exactly as in training. A test fails if the two ever drift apart.">Preprocess</button></li>
+    <li><button type="button" data-c="Cropped, resized and normalised exactly as in training. A test fails if the two ever drift apart.">Preprocess</button></li>
     <li><button type="button" data-c="The model, loaded once at startup, returns five probabilities. The highest is the grade." data-n="Example numbers. Until a trained model is plugged in, a clearly flagged demo predictor answers instead." data-t="4200">Predict</button></li>
     <li><button type="button" data-c="Grad-CAM paints where the evidence for that grade came from.">Explain</button></li>
     <li><button type="button" data-c="Photo record, prediction, five probabilities and Grad-CAM go in one database transaction. Any failure rolls it all back and deletes the files." data-t="4400">Save results</button></li>
@@ -474,12 +474,12 @@ svg .e{text-anchor:end}
       <use href="#eye" class="fade" x="16" y="84" width="96" height="96"/>
       <path class="draw" pathLength="1" style="--d:.2s" d="M118 132H136" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
       <g class="pop" style="--d:.4s"><rect x="142" y="84" width="96" height="96" fill="#000"/><use href="#eye" x="142" y="84" width="96" height="96"/><rect x="142" y="84" width="96" height="96" fill="url(#px)"/><rect x="142" y="84" width="96" height="96" fill="none" stroke="var(--acc)" stroke-width="2"/></g>
-      <text class="l m fade" style="--d:.6s" x="190" y="72">224 x 224</text>
+      <text class="l m fade" style="--d:.6s" x="190" y="72">300 x 300</text>
       <path class="draw" pathLength="1" style="--d:.8s" d="M244 132H262" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
       <g class="fly" style="--x:-20px;--o:0;--d:1s"><path d="M270 104L326 96V162L270 170Z" fill="#e0443a" fill-opacity=".85"/></g>
       <g class="fly" style="--x:-20px;--o:0;--d:1.12s"><path d="M282 112L338 104V170L282 178Z" fill="#3fbf6a" fill-opacity=".85"/></g>
       <g class="fly" style="--x:-20px;--o:0;--d:1.24s"><path d="M294 120L350 112V178L294 186Z" fill="#3b7bff" fill-opacity=".85"/></g>
-      <text class="s m fade" style="--d:1.4s" x="318" y="206">1 x 3 x 224 x 224</text>
+      <text class="s m fade" style="--d:1.4s" x="318" y="206">1 x 3 x 300 x 300</text>
       <g class="rise" style="--d:1.7s"><rect x="70" y="218" width="260" height="30" rx="15" fill="var(--f)"/><text class="m dk" x="200" y="238">same code as training, tested</text></g>
      </g>
      <!-- A6 predict -->
@@ -560,10 +560,10 @@ svg .e{text-anchor:end}
   <div class="shead"><h2>Inside Grad-CAM</h2><span>how the heatmap is made</span></div>
   <div class="sgrid">
    <div class="railbox"><ol class="rail">
-    <li><button type="button" data-c="On the forward pass, a hook on the last conv block (features.8) records its 1,280 feature maps, each 7 x 7." data-t="4000">Hook</button></li>
+    <li><button type="button" data-c="On the forward pass, a hook on the last conv block (features.8) records its 1,536 feature maps, each 10 x 10." data-t="4000">Hook</button></li>
     <li><button type="button" data-c="The predicted grade's score is pushed backwards, giving a gradient for every map." data-t="3800">Gradients</button></li>
     <li><button type="button" data-c="Each map is weighted by its average gradient and all are added up. Negative values become zero." data-t="4600">Weigh and sum</button></li>
-    <li><button type="button" data-c="The 7 x 7 map is stretched to the photo's size, scaled from 0 to 1 and coloured." data-t="4000">Upscale</button></li>
+    <li><button type="button" data-c="The 10 x 10 map is stretched to the photo's size, scaled from 0 to 1 and coloured." data-t="4000">Upscale</button></li>
     <li><button type="button" data-c="Blended 40% heatmap with 60% photo. It points at regions, not single lesions." data-t="4000">Overlay</button></li>
    </ol></div>
    <div class="stagebox">
@@ -578,8 +578,8 @@ svg .e{text-anchor:end}
       <path class="draw" pathLength="1" style="--d:.6s" d="M186 100V80c0-8 12-8 12 0" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>
       <text class="s m fade" style="--d:.7s" x="176" y="60">hook on features.8</text>
       <g id="g1s"></g>
-      <text class="l m fade" style="--d:1.4s" x="300" y="204">7 x 7 maps</text>
-      <text class="s m fade" style="--d:1.5s" x="300" y="226">1,280 of them</text>
+      <text class="l m fade" style="--d:1.4s" x="300" y="204">10 x 10 maps</text>
+      <text class="s m fade" style="--d:1.5s" x="300" y="226">1,536 of them</text>
      </g>
      <!-- G2 -->
      <g class="st">
@@ -604,7 +604,7 @@ svg .e{text-anchor:end}
       <rect class="growd" style="--d:.8s" x="160" y="176" width="20" height="24" rx="2" fill="var(--blue)"/>
       <rect class="grow" style="--d:.9s" x="224" y="156" width="20" height="20" rx="2" fill="var(--acc)"/>
       <text class="s m" x="138" y="228">weight = average gradient</text>
-      <text class="b m fade" style="--d:1.2s" x="282" y="84">sum</text>
+      <text class="b m fade" style="--d:1.2s;font-size:17px" x="281" y="86">sum</text>
       <path class="draw" pathLength="1" style="--d:1.3s" d="M268 98H294" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
       <g id="g3r"></g>
       <text class="l m fade" style="--d:2.4s" x="342" y="162">ReLU</text>
@@ -613,7 +613,7 @@ svg .e{text-anchor:end}
      <!-- G4 -->
      <g class="st">
       <g id="g4s"></g>
-      <text class="s m" x="55" y="188">7 x 7</text>
+      <text class="s m" x="55" y="188">10 x 10</text>
       <path class="draw" pathLength="1" style="--d:.4s" d="M98 130H130" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar)"/>
       <g class="fade" style="--d:1.2s" clip-path="url(#c4)">
        <rect x="140" y="55" width="150" height="150" fill="#0b1a90"/>
@@ -641,7 +641,7 @@ svg .e{text-anchor:end}
      </g>
     </svg>
     </div>
-    <p class="cap">On the forward pass, a hook on the last conv block (features.8) records its 1,280 feature maps, each 7 x 7.</p>
+    <p class="cap">On the forward pass, a hook on the last conv block (features.8) records its 1,536 feature maps, each 10 x 10.</p>
     <p class="note"></p>
     <div class="ctl"><button type="button" class="prev" aria-label="Previous step"><svg viewBox="0 0 16 16"><path d="M11 2L4 8l7 6z"/></svg></button><button type="button" class="pp" aria-label="Pause"><svg><use href="#pp-pause"/></svg><span>Pause</span></button><button type="button" class="next" aria-label="Next step"><svg viewBox="0 0 16 16"><path d="M5 2l7 6-7 6z"/></svg></button><span class="cnt">1 / 5</span></div>
    </div>
@@ -806,16 +806,17 @@ svg .e{text-anchor:end}
 {
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
-const gauss = (cx, cy, s) => Array.from({length: 49}, (_, k) => { const i = Math.floor(k / 7), j = k % 7; return Math.exp(-((i - cy) ** 2 + (j - cx) ** 2) / (2 * s)); });
+const N = 10; // cells per side, as in EfficientNet-B3's last block; blob positions below use a 0-6 scale
+const gauss = (cx, cy, s) => Array.from({length: N * N}, (_, k) => { const i = (Math.floor(k / N) + 0.5) * 7 / N - 0.5, j = (k % N + 0.5) * 7 / N - 0.5; return Math.exp(-((i - cy) ** 2 + (j - cx) ** 2) / (2 * s)); });
 const jet = v => { const c = x => Math.round(255 * Math.min(1, Math.max(0, x))); return `rgb(${c(1.5 - Math.abs(4 * v - 3))},${c(1.5 - Math.abs(4 * v - 2))},${c(1.5 - Math.abs(4 * v - 1))})`; };
 const grid = (g, x, y, cell, vals, colour, cls) => {
   vals.forEach((v, k) => {
-    const i = Math.floor(k / 7), j = k % 7, c = colour(v);
+    const i = Math.floor(k / N), j = k % N, c = colour(v);
     if (!c) return;
     const r = el('rect', {x: x + j * cell, y: y + i * cell, width: cell, height: cell, fill: c.f, 'fill-opacity': c.o}, g);
     if (cls && c.cls) r.setAttribute('class', c.cls);
   });
-  el('rect', {x, y, width: cell * 7, height: cell * 7, fill: 'none', stroke: '#3d2c27', 'stroke-width': 1.5}, g);
+  el('rect', {x, y, width: cell * N, height: cell * N, fill: 'none', stroke: '#3d2c27', 'stroke-width': 1.5}, g);
 };
 const orange = v => ({f: '#ef8a43', o: (0.08 + 0.92 * v).toFixed(2)});
 
@@ -836,33 +837,33 @@ const stack = (id, x0, y0, cell, step) => {
   const host = document.getElementById(id);
   maps.forEach((m, o) => {
     const g = el('g', {class: 'pop', style: `--d:${(0.5 + o * 0.15).toFixed(2)}s`}, host);
-    el('rect', {x: x0 + o * step, y: y0 + o * step * 0.8, width: cell * 7, height: cell * 7, fill: '#241a17'}, g);
+    el('rect', {x: x0 + o * step, y: y0 + o * step * 0.8, width: cell * N, height: cell * N, fill: '#241a17'}, g);
     grid(g, x0 + o * step, y0 + o * step * 0.8, cell, m, orange);
   });
   return host;
 };
-stack('g1s', 232, 64, 12, 12);
-const g2 = stack('g2s', 20, 64, 12, 12);
+stack('g1s', 232, 64, 84 / N, 12);
+const g2 = stack('g2s', 20, 64, 84 / N, 12);
 const tint = el('g', {class: 'fade', style: '--d:1s'}, g2);
 maps.forEach((_, o) => el('rect', {x: 20 + o * 12, y: 64 + o * 9.6, width: 84, height: 84, fill: '#d4442a', 'fill-opacity': 0.22}, tint));
 
 const g3m = document.getElementById('g3m');
-maps.forEach((m, n) => { const g = el('g', {class: 'pop', style: `--d:${(0.1 + n * 0.1).toFixed(2)}s`}, g3m); el('rect', {x: 14 + n * 64, y: 64, width: 56, height: 56, fill: '#241a17'}, g); grid(g, 14 + n * 64, 64, 8, m, orange); });
+maps.forEach((m, n) => { const g = el('g', {class: 'pop', style: `--d:${(0.1 + n * 0.1).toFixed(2)}s`}, g3m); el('rect', {x: 14 + n * 64, y: 64, width: 56, height: 56, fill: '#241a17'}, g); grid(g, 14 + n * 64, 64, 56 / N, m, orange); });
 const g3r = document.getElementById('g3r');
 el('rect', {x: 300, y: 50, width: 84, height: 84, fill: '#241a17'}, g3r);
-grid(g3r, 300, 50, 12, sum, v => v >= 0
+grid(g3r, 300, 50, 84 / N, sum, v => v >= 0
   ? {f: '#ef8a43', o: (0.08 + 0.92 * v / mx).toFixed(2), cls: 'pop'}
   : {f: '#4b86ff', o: (0.2 + 0.8 * -v / mx).toFixed(2), cls: 'out'}, true);
-g3r.querySelectorAll('.pop').forEach((r, k) => r.style.setProperty('--d', (1.5 + k * 0.012).toFixed(2) + 's'));
+g3r.querySelectorAll('.pop').forEach((r, k) => r.style.setProperty('--d', (1.5 + k * 0.006).toFixed(2) + 's'));
 g3r.querySelectorAll('.out').forEach(r => r.style.setProperty('--d', '2.2s'));
 
 const g4s = document.getElementById('g4s');
 const gs4 = el('g', {class: 'pop', style: '--d:.1s'}, g4s);
-grid(gs4, 20, 95, 10, relu, v => ({f: jet(v / rmx), o: 1}));
+grid(gs4, 20, 95, 70 / N, relu, v => ({f: jet(v / rmx), o: 1}));
 const g4p = document.getElementById('g4p');
-grid(g4p, 140, 55, 150 / 7, relu, v => ({f: jet(v / rmx), o: 1}));
+grid(g4p, 140, 55, 150 / N, relu, v => ({f: jet(v / rmx), o: 1}));
 let pk = relu.indexOf(rmx);
-const pc = 140 + ((pk % 7) + 0.5) * 150 / 7, pr = 55 + (Math.floor(pk / 7) + 0.5) * 150 / 7;
+const pc = 140 + ((pk % N) + 0.5) * 150 / N, pr = 55 + (Math.floor(pk / N) + 0.5) * 150 / N;
 const b4 = document.getElementById('g4b'); b4.setAttribute('cx', pc.toFixed(1)); b4.setAttribute('cy', pr.toFixed(1));
 const c4 = document.getElementById('g4c'); c4.setAttribute('x', (140 + 4.5 * 150 / 7 - 40).toFixed(1)); c4.setAttribute('y', (55 + 1.5 * 150 / 7 - 40).toFixed(1));
 
