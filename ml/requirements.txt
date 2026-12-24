@@ -1,0 +1,11 @@
+# Phase 2 model development (install separately from the backend)
+torch>=2.3
+torchvision>=0.18
+opencv-python>=4.10
+pillow>=10.4
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.9
+jupyter>=1.0
+tqdm>=4.66

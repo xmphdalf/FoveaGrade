@@ -1,0 +1,11 @@
+"""User-facing error messages from SRD section 20, kept in one place."""
+
+INVALID_IMAGE = "Please upload a valid supported retinal fundus image."
+UNSUPPORTED_FILE = "Unsupported file format."
+FILE_TOO_LARGE = "The uploaded image exceeds the maximum allowed size."
+INVALID_CREDENTIALS = "Invalid credentials."
+FORBIDDEN = "You do not have permission to access this resource."
+AI_FAILURE = "The image could not be analyzed at this time. Please try again."
+NOT_AUTHENTICATED = "Please log in to continue."
+ACCOUNT_INACTIVE = "This account has been deactivated. Please contact the administrator."
+NOT_FOUND = "The requested record was not found."

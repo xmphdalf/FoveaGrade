@@ -1,0 +1,7 @@
+# Extra packages to run the trained model and Grad-CAM (AI_BACKEND=torch).
+# Install after requirements.txt:  pip install -r requirements-ai.txt
+# CPU-only PyTorch is enough for the web app; see https://pytorch.org for the right command.
+-r requirements.txt
+torch>=2.3
+torchvision>=0.18
+opencv-python-headless>=4.10

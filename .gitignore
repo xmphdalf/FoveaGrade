@@ -1,0 +1,32 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# uploaded images and generated heatmaps (patient-like data stays out of git)
+backend/storage/*
+!backend/storage/.gitkeep
+
+# datasets and model weights (too large for git; document their source instead)
+ml/data/*
+!ml/data/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+*.pt
+*.pth
+
+.DS_Store
+.vscode/
+.idea/

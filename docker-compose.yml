@@ -1,0 +1,64 @@
+# Development database only (default):
+#   docker compose up -d
+#
+# Whole app in containers (database + backend + frontend) for the demo:
+#   docker compose --profile app up -d --build
+#   then open http://localhost:8080
+#
+# To use a trained model in the container, build with INSTALL_AI=true (set in .env) and put
+# best.pt + model_card.json in ml/models/run1/ (mounted read-only at /models/run1).
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-retinasense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-retinasense}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retinasense}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    profiles: ["app"]
+    build:
+      context: ./backend
+      args:
+        INSTALL_AI: ${INSTALL_AI:-false}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-retinasense}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-retinasense}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      CORS_ORIGINS: http://localhost:8080
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      AI_BACKEND: ${AI_BACKEND:-stub}
+      MODEL_WEIGHTS_PATH: ${DOCKER_MODEL_WEIGHTS_PATH:-/models/run1/best.pt}
+      STORAGE_DIR: /app/storage
+    volumes:
+      - storage:/app/storage
+      - ./ml/models:/models:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  storage:

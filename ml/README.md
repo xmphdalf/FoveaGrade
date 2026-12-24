@@ -1,0 +1,87 @@
+# ml
+
+Training and evaluation for the RetinaSense AI model. The design behind it (preprocessing,
+loss, splitting, Grad-CAM) is explained in [docs/ai-pipeline.md](../docs/ai-pipeline.md).
+This file is the how-to.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `prepare_labels.py` | converts a dataset's label file into our format: `image,label,patient_id` |
+| `split_data.py` | makes the fixed train/validation/test split and prints the class counts |
+| `train.py` | fine-tunes EfficientNet-B0 and saves `best.pt`, `model_card.json`, `history.csv` |
+| `evaluate.py` | scores the model on the test split; writes `results/<run>/` |
+| `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
+| `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
+| `retinasense_ml/` | code shared by the scripts |
+| `DATASET_CARD.md` | to fill in before training (SRD §21) |
+
+## Set up
+
+```bash
+cd ml
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Check that everything runs (CPU, about a minute)
+
+```bash
+python make_sample_data.py --out data/sample
+python split_data.py --labels data/sample/labels.csv --images data/sample/images --output data/sample/splits.csv
+python train.py --splits data/sample/splits.csv --images data/sample/images --out models/practice \
+    --epochs 2 --no-pretrained --num-workers 0
+python evaluate.py --model-dir models/practice --splits data/sample/splits.csv \
+    --images data/sample/images --num-workers 0
+python -m pytest tests
+```
+
+The sample images are coloured circles with dots. The resulting numbers mean nothing and must
+not go in the report.
+
+## Training for real
+
+Training on a CPU takes far too long for a real dataset, so use a GPU. The easiest free option
+is Kaggle: upload this folder as a Kaggle dataset, open `notebooks/train_on_kaggle.ipynb`,
+switch the accelerator to GPU and run the cells in order.
+
+Our suggested starting dataset is APTOS 2019 Blindness Detection on Kaggle: about 3,700 fundus
+images graded 0–4. You have to join that Kaggle competition before its data can be used. It
+has no patient ids, so the split cannot keep a patient's two eyes together; note that in
+`DATASET_CARD.md`. EyePACS (Kaggle Diabetic Retinopathy Detection, 2015) is much larger and
+does have patient ids, which `split_data.py` uses.
+
+With your own GPU the steps are the same as in the notebook:
+
+```bash
+python prepare_labels.py --format aptos --input data/aptos/train.csv --output data/labels.csv
+python split_data.py --labels data/labels.csv --images data/aptos/train_images --output data/splits.csv
+python train.py --splits data/splits.csv --images data/aptos/train_images --out models/run1 \
+    --version 1.0.0 --dataset-name "APTOS 2019"
+python evaluate.py --model-dir models/run1 --splits data/splits.csv --images data/aptos/train_images
+```
+
+Run `evaluate.py` on the test split once, at the end. If you keep adjusting the model after
+looking at test results, the test set stops being unseen data.
+
+## Useful options
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `--epochs` | 15 | early stopping usually ends sooner |
+| `--freeze-epochs` | 2 | epochs that train only the new head |
+| `--batch-size` | 32 | lower it if the GPU runs out of memory |
+| `--lr` | 3e-4 | |
+| `--patience` | 4 | epochs without validation improvement before stopping |
+| `--no-class-weights` | off | turns off loss weighting for rare grades |
+| `--dataset-name` | | written into `model_card.json` |
+
+## After training
+
+Copy `models/run1/best.pt` and `models/run1/model_card.json` to the machine running the
+backend and follow "Using a trained model" in [docs/setup.md](../docs/setup.md).
+
+`data/` and `models/` are ignored by git because they are too large. Commit `results/run1/`
+(metrics and confusion matrix) and the filled-in `DATASET_CARD.md`, since the report needs them.

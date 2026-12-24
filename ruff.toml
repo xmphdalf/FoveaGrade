@@ -1,0 +1,17 @@
+# Python lint and format settings for backend/ and ml/.
+#   pip install ruff
+#   ruff check backend ml && ruff format backend ml
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "B008",  # FastAPI's Depends()/File() in default arguments is the intended pattern
+  "UP017", # datetime.UTC: keep timezone.utc, which reads more clearly to newcomers
+]
+
+[lint.isort]
+known-first-party = ["app", "retinasense_ml", "tests"]
+known-third-party = ["alembic"]
