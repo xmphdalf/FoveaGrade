@@ -13,5 +13,5 @@ ignore = [
 ]
 
 [lint.isort]
-known-first-party = ["app", "retinasense_ml", "tests"]
+known-first-party = ["app", "foveagrade_ml", "tests"]
 known-third-party = ["alembic"]

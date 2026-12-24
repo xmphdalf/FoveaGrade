@@ -78,7 +78,7 @@ class PredictionDetail(PredictionSummary):
     model_version: ModelVersionOut | None
     reviews: list[ReviewOut]
     disclaimer: str = (
-        "RetinaSense AI is a prototype decision-support tool. "
+        "FoveaGrade is a prototype decision-support tool. "
         "It does not replace professional medical diagnosis."
     )
 

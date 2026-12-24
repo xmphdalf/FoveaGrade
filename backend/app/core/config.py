@@ -19,11 +19,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "RetinaSense AI"
+    app_name: str = "FoveaGrade"
     environment: str = "development"
 
     # Database
-    database_url: str = "postgresql+psycopg://retinasense:retinasense@localhost:5432/retinasense"
+    database_url: str = "postgresql+psycopg://foveagrade:foveagrade@localhost:5432/foveagrade"
 
     # Auth
     # Required, at least 32 characters. Generate one with:

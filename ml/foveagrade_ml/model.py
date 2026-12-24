@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from torchvision import models
 
-from retinasense_ml.config import DEFAULT_ARCHITECTURE, INPUT_SIZES, NUM_CLASSES
+from foveagrade_ml.config import DEFAULT_ARCHITECTURE, INPUT_SIZES, NUM_CLASSES
 
 
 def build_model(

@@ -1,7 +1,7 @@
 """Image validation and preprocessing.
 
 Validation runs before any AI work, so invalid uploads are rejected cheaply.
-Preparation must match ml/retinasense_ml/transforms.py. To add another fundus-specific step
+Preparation must match ml/foveagrade_ml/transforms.py. To add another fundus-specific step
 (CLAHE, Ben Graham contrast normalisation), change both files, then retrain.
 """
 
@@ -16,7 +16,7 @@ IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 DEFAULT_INPUT_SIZE = 224
 
-# Border cropping settings, identical to ml/retinasense_ml/config.py.
+# Border cropping settings, identical to ml/foveagrade_ml/config.py.
 BORDER_THRESHOLD = 15
 BORDER_MIN_SHARE = 0.02
 

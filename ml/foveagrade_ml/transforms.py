@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from torchvision import transforms as T
 
-from retinasense_ml.config import (
+from foveagrade_ml.config import (
     BORDER_MIN_SHARE,
     BORDER_THRESHOLD,
     IMAGENET_MEAN,

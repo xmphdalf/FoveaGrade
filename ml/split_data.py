@@ -5,7 +5,7 @@ python split_data.py --labels data/labels.csv --images data/images --output data
 
 import argparse
 
-from retinasense_ml.data import (
+from foveagrade_ml.data import (
     check_images_exist,
     class_distribution,
     drop_duplicates,

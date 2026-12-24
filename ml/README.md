@@ -1,6 +1,6 @@
 # ml
 
-Training and evaluation for the RetinaSense AI model. The design behind it (preprocessing,
+Training and evaluation for the FoveaGrade model. The design behind it (preprocessing,
 loss, splitting, Grad-CAM) is explained in [docs/ai-pipeline.md](../docs/ai-pipeline.md).
 This file is the how-to.
 
@@ -15,7 +15,7 @@ This file is the how-to.
 | `run_aptos.sh` | trains B0 and B3 on APTOS 2019 and compares them on the validation split |
 | `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
 | `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
-| `retinasense_ml/` | code shared by the scripts |
+| `foveagrade_ml/` | code shared by the scripts |
 | `DATASET_CARD.md` | to fill in before training |
 
 ## Set up

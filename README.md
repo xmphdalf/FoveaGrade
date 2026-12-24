@@ -1,6 +1,6 @@
-# RetinaSense AI
+# FoveaGrade
 
-RetinaSense AI is a web app that takes a retinal fundus photo, grades it for diabetic
+FoveaGrade is a web app that takes a retinal fundus photo, grades it for diabetic
 retinopathy on the usual five-level scale (no DR, mild, moderate, severe, proliferative), and
 shows a Grad-CAM heatmap of the parts of the image the model relied on. Radiologists can then
 review each result and record their own grade.

@@ -22,7 +22,7 @@ from PIL import Image
 from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 from torch.utils.data import Dataset
 
-from retinasense_ml.config import NUM_CLASSES
+from foveagrade_ml.config import NUM_CLASSES
 
 REQUIRED = {"image", "label"}
 

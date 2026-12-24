@@ -2,7 +2,7 @@
 
 By default tests use a throwaway SQLite file so they run anywhere. To run them against
 PostgreSQL, set TEST_DATABASE_URL to an empty test database, e.g.
-    TEST_DATABASE_URL=postgresql+psycopg://retinasense:retinasense@localhost:5432/retinasense_test
+    TEST_DATABASE_URL=postgresql+psycopg://foveagrade:foveagrade@localhost:5432/foveagrade_test
 """
 
 import io
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-_tmp = Path(tempfile.mkdtemp(prefix="retinasense-test-"))
+_tmp = Path(tempfile.mkdtemp(prefix="foveagrade-test-"))
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", f"sqlite:///{_tmp / 'test.db'}")
 os.environ["JWT_SECRET_KEY"] = "test-only-secret-key-not-for-real-use-0123456789"
 os.environ["STORAGE_DIR"] = str(_tmp / "storage")

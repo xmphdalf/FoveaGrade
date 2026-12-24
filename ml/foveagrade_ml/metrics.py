@@ -8,7 +8,7 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from retinasense_ml.config import CLASS_NAMES, NUM_CLASSES
+from foveagrade_ml.config import CLASS_NAMES, NUM_CLASSES
 
 
 def compute_metrics(y_true, y_pred) -> dict:

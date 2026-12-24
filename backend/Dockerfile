@@ -1,6 +1,6 @@
-# RetinaSense AI backend
-#   docker build -t retinasense-backend .                        # stub predictor only
-#   docker build --build-arg INSTALL_AI=true -t retinasense-backend .   # + PyTorch (CPU) and OpenCV
+# FoveaGrade backend
+#   docker build -t foveagrade-backend .                        # stub predictor only
+#   docker build --build-arg INSTALL_AI=true -t foveagrade-backend .   # + PyTorch (CPU) and OpenCV
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1

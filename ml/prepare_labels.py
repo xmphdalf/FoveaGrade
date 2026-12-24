@@ -17,7 +17,7 @@ import argparse
 
 import pandas as pd
 
-from retinasense_ml.data import load_labels
+from foveagrade_ml.data import load_labels
 
 
 def convert(df: pd.DataFrame, fmt: str, args) -> pd.DataFrame:

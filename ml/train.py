@@ -23,7 +23,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from retinasense_ml.config import (
+from foveagrade_ml.config import (
     CLASS_NAMES,
     DEFAULT_ARCHITECTURE,
     GRADCAM_TARGET_LAYER,
@@ -32,10 +32,10 @@ from retinasense_ml.config import (
     INPUT_SIZES,
     NUM_CLASSES,
 )
-from retinasense_ml.data import FundusDataset, load_labels
-from retinasense_ml.metrics import compute_metrics
-from retinasense_ml.model import build_model, pick_device, set_backbone_trainable
-from retinasense_ml.transforms import eval_transform, train_transform
+from foveagrade_ml.data import FundusDataset, load_labels
+from foveagrade_ml.metrics import compute_metrics
+from foveagrade_ml.model import build_model, pick_device, set_backbone_trainable
+from foveagrade_ml.transforms import eval_transform, train_transform
 
 
 def seed_everything(seed: int) -> None:

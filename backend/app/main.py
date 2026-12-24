@@ -13,7 +13,7 @@ from app.core.config import get_settings
 from app.services.storage import ensure_dirs
 
 logging.basicConfig(level=logging.INFO)
-log = logging.getLogger("retinasense")
+log = logging.getLogger("foveagrade")
 
 
 @asynccontextmanager

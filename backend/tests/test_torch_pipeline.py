@@ -159,7 +159,7 @@ def test_training_and_serving_preprocessing_match(size, crop):
         pytest.skip("ml/ folder not present")
     sys.path.insert(0, str(ml_dir))
     try:
-        from retinasense_ml.transforms import eval_transform
+        from foveagrade_ml.transforms import eval_transform
     finally:
         sys.path.remove(str(ml_dir))
     rng = np.random.default_rng(0)

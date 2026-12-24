@@ -1,6 +1,6 @@
 /** Small fetch wrapper: adds the JWT, parses JSON and turns API errors into readable messages. */
 const BASE = import.meta.env.VITE_API_BASE_URL ?? "";
-const TOKEN_KEY = "retinasense.token";
+const TOKEN_KEY = "foveagrade.token";
 
 export class ApiError extends Error {
   status: number;

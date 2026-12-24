@@ -1,4 +1,4 @@
-# RetinaSense AI backend (Phase 1)
+# FoveaGrade backend (Phase 1)
 fastapi>=0.115,<1.0
 uvicorn[standard]>=0.30
 sqlalchemy>=2.0,<3.0

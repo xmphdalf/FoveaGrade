@@ -12,15 +12,15 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-retinasense}
+      POSTGRES_USER: ${POSTGRES_USER:-foveagrade}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-retinasense}
+      POSTGRES_DB: ${POSTGRES_DB:-foveagrade}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-retinasense}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-foveagrade}"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -36,7 +36,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-retinasense}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-retinasense}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-foveagrade}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-foveagrade}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
       CORS_ORIGINS: http://localhost:8080

@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from retinasense_ml.data import drop_duplicates, split_dataset
-from retinasense_ml.metrics import compute_metrics
+from foveagrade_ml.data import drop_duplicates, split_dataset
+from foveagrade_ml.metrics import compute_metrics
 
 ML_DIR = Path(__file__).resolve().parents[1]
 

@@ -55,7 +55,7 @@ A result looks like this (shortened):
   ],
   "model_version": { "name": "efficientnet_b0", "version": "1.0.0", "is_stub": false },
   "reviews": [],
-  "disclaimer": "RetinaSense AI is a prototype decision-support tool. ..."
+  "disclaimer": "FoveaGrade is a prototype decision-support tool. ..."
 }
 ```
 

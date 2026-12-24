@@ -16,11 +16,11 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
-from retinasense_ml.config import CLASS_NAMES
-from retinasense_ml.data import FundusDataset, load_labels
-from retinasense_ml.metrics import compute_metrics, plot_confusion_matrix
-from retinasense_ml.model import build_model, pick_device
-from retinasense_ml.transforms import eval_transform
+from foveagrade_ml.config import CLASS_NAMES
+from foveagrade_ml.data import FundusDataset, load_labels
+from foveagrade_ml.metrics import compute_metrics, plot_confusion_matrix
+from foveagrade_ml.model import build_model, pick_device
+from foveagrade_ml.transforms import eval_transform
 
 
 def main() -> None:

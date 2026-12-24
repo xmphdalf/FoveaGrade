@@ -1,4 +1,4 @@
-"""Network definition for inference. Must match ml/retinasense_ml/model.py (build_model)."""
+"""Network definition for inference. Must match ml/foveagrade_ml/model.py (build_model)."""
 
 from app.ai.labels import NUM_CLASSES
 

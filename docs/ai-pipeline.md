@@ -11,7 +11,7 @@ inside the web app. The only things passed from one to the other are the weights
 ## Classes
 
 Model output index 0 to 4 maps to the five standard DR grades: No DR, Mild, Moderate, Severe,
-Proliferative. The list is defined in `backend/app/ai/labels.py` and `ml/retinasense_ml/config.py`.
+Proliferative. The list is defined in `backend/app/ai/labels.py` and `ml/foveagrade_ml/config.py`.
 They must stay identical.
 
 ## Preprocessing
@@ -38,7 +38,7 @@ are applied only to training images, never at evaluation or in the app.
 
 Other fundus-specific steps, such as Ben Graham's contrast normalisation, have not been added.
 If experiments show they help, they must be added to both
-`ml/retinasense_ml/transforms.py` and `backend/app/ai/preprocessing.py`.
+`ml/foveagrade_ml/transforms.py` and `backend/app/ai/preprocessing.py`.
 
 ## Model
 

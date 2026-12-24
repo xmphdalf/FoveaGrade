@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "RetinaSense AI API",
+    "name": "FoveaGrade API",
     "description": "Run in order (Collection Runner or newman). Needs the demo accounts from `python -m app.scripts.seed_demo`; set demoPassword to the password you chose. Covers successful requests, invalid requests, authentication failures, unauthorized access, missing fields and invalid uploads.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

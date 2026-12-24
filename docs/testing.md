@@ -11,10 +11,10 @@
 | Lint and format | `ruff check backend ml`, `ruff format --check backend ml`, `cd frontend && npm run format:check` | |
 
 Backend tests use a temporary SQLite database, so they need no setup. To run them against
-PostgreSQL, which is what CI does, create an empty `retinasense_test` database and run:
+PostgreSQL, which is what CI does, create an empty `foveagrade_test` database and run:
 
 ```bash
-TEST_DATABASE_URL=postgresql+psycopg://retinasense:<password>@localhost:5432/retinasense_test pytest
+TEST_DATABASE_URL=postgresql+psycopg://foveagrade:<password>@localhost:5432/foveagrade_test pytest
 ```
 
 Six backend tests cover the real-model path (TorchPredictor, Grad-CAM, cleanup after a model
@@ -48,7 +48,7 @@ numbers exactly as it prints them.
 
 ### API (Postman)
 
-Import `postman/RetinaSense_AI.postman_collection.json`. In the collection variables, set
+Import `postman/FoveaGrade.postman_collection.json`. In the collection variables, set
 `demoPassword` to the password you gave `seed_demo`, and `baseUrl` to `http://localhost:8000`
 (local) or `http://localhost:8080` (Docker). Run the whole collection in order with the
 Collection Runner. The two upload requests use `sample_fundus_synthetic.png` and
@@ -59,7 +59,7 @@ From the command line:
 
 ```bash
 cd postman
-npx newman run RetinaSense_AI.postman_collection.json --env-var demoPassword=<password> --working-dir .
+npx newman run FoveaGrade.postman_collection.json --env-var demoPassword=<password> --working-dir .
 ```
 
 | Case | Requests in the collection |

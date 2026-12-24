@@ -33,8 +33,8 @@ This starts PostgreSQL 16 on port 5432 and keeps the data in a Docker volume.
 Without Docker, install PostgreSQL 14 or newer and create the user and database:
 
 ```sql
-CREATE USER retinasense WITH PASSWORD 'your-password';
-CREATE DATABASE retinasense OWNER retinasense;
+CREATE USER foveagrade WITH PASSWORD 'your-password';
+CREATE DATABASE foveagrade OWNER foveagrade;
 ```
 
 ## 3. Backend

@@ -27,7 +27,7 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2 font-semibold text-teal-800">
-              <img src="/favicon.svg" alt="" className="h-6 w-6" /> RetinaSense AI
+              <img src="/favicon.svg" alt="" className="h-6 w-6" /> FoveaGrade
             </span>
             <nav className="flex gap-1">
               {NAV[user.role].map((n) => (
