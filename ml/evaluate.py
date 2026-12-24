@@ -42,7 +42,7 @@ def main() -> None:
     card = json.loads(card_path.read_text())
     device = pick_device(args.device)
 
-    model = build_model(pretrained=False)
+    model = build_model(card["name"], pretrained=False)
     model.load_state_dict(
         torch.load(model_dir / card.get("weights_file", "best.pt"), map_location="cpu")
     )
@@ -51,7 +51,9 @@ def main() -> None:
     df = load_labels(args.splits)
     df = df[df["split"] == args.split].reset_index(drop=True)
     loader = DataLoader(
-        FundusDataset(df, args.images, eval_transform()),
+        FundusDataset(
+            df, args.images, eval_transform(card["input_size"], card.get("crop_border", False))
+        ),
         batch_size=args.batch_size,
         num_workers=args.num_workers,
     )

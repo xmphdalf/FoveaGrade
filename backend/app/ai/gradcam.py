@@ -1,13 +1,13 @@
 """Grad-CAM explanations for predictions.
 
 How it works:
-  1. Hooks on the last convolutional block (EfficientNet-B0 `features.8`) record its
+  1. Hooks on the last convolutional block (EfficientNet `features.8`) record its
      activations on the forward pass and their gradients on the backward pass.
   2. The score of the target class (the predicted grade) is back-propagated.
   3. Each activation channel is weighted by its mean gradient; the weighted sum, passed
-     through ReLU, is the class activation map (7x7 for a 224x224 input).
-  4. The map is resized to the original image, normalised to 0..1, coloured with OpenCV's
-     JET colour map (the heatmap) and blended with the photo (the overlay).
+     through ReLU, is the class activation map (7x7 for a 224x224 input, 10x10 for 300x300).
+  4. The map is normalised to 0..1, resized to the part of the photo the model saw, coloured
+     with OpenCV's JET colour map (the heatmap) and blended with the photo (the overlay).
 
 The highlighted regions show where the model's evidence came from. They are not a
 segmentation of lesions and must be read as decision support only.
@@ -17,6 +17,8 @@ from dataclasses import dataclass
 
 import numpy as np
 from PIL import Image
+
+from app.ai.preprocessing import border_box
 
 MAX_OUTPUT_SIDE = 1024  # keep saved PNGs reasonably small
 
@@ -46,7 +48,9 @@ class GradCAMExplainer:
         if not self.supported:
             return None
         cam = self._compute_cam(tensor, target_class)
-        heatmap, overlay = self._render(cam, original)
+        cropped = getattr(self.predictor, "crop_border", False)
+        box = border_box(original) if cropped else (0, 0, *original.size)
+        heatmap, overlay = self._render(cam, original, box)
         return GradCAMResult(target_class, self.target_layer, cam, heatmap, overlay)
 
     def _compute_cam(self, tensor: np.ndarray, target_class: int) -> np.ndarray:
@@ -81,14 +85,23 @@ class GradCAMExplainer:
             cam = cam / cam.max()
         return cam.astype(np.float32)
 
-    def _render(self, cam: np.ndarray, original: Image.Image) -> tuple[Image.Image, Image.Image]:
+    def _render(
+        self, cam: np.ndarray, original: Image.Image, box: tuple[int, int, int, int]
+    ) -> tuple[Image.Image, Image.Image]:
         import cv2
 
         image = original.convert("RGB")
         if max(image.size) > MAX_OUTPUT_SIDE:
             image.thumbnail((MAX_OUTPUT_SIDE, MAX_OUTPUT_SIDE))
         w, h = image.size
-        cam_up = cv2.resize(cam, (w, h), interpolation=cv2.INTER_CUBIC)
+        # The map covers only the box the model saw; the cropped border stays at zero.
+        sx, sy = w / original.width, h / original.height
+        left, right = round(box[0] * sx), round(box[2] * sx)
+        top, bottom = round(box[1] * sy), round(box[3] * sy)
+        cam_up = np.zeros((h, w), dtype=np.float32)
+        cam_up[top:bottom, left:right] = cv2.resize(
+            cam, (right - left, bottom - top), interpolation=cv2.INTER_CUBIC
+        )
         cam_u8 = np.uint8(255 * np.clip(cam_up, 0, 1))
         heat_bgr = cv2.applyColorMap(cam_u8, cv2.COLORMAP_JET)
         heat_rgb = cv2.cvtColor(heat_bgr, cv2.COLOR_BGR2RGB)

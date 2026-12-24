@@ -5,7 +5,13 @@ python split_data.py --labels data/labels.csv --images data/images --output data
 
 import argparse
 
-from retinasense_ml.data import check_images_exist, class_distribution, load_labels, split_dataset
+from retinasense_ml.data import (
+    check_images_exist,
+    class_distribution,
+    drop_duplicates,
+    load_labels,
+    split_dataset,
+)
 
 
 def main() -> None:
@@ -24,6 +30,8 @@ def main() -> None:
     missing = check_images_exist(df, args.images)
     if missing:
         raise SystemExit(f"{len(missing)} image files not found, e.g. {missing[:3]}")
+    df, copies, conflicts = drop_duplicates(df, args.images)
+    print(f"Removed {copies} duplicate images and {conflicts} copies with conflicting grades")
     df = split_dataset(df, args.val_size, args.test_size, args.seed)
     df.to_csv(args.output, index=False)
 

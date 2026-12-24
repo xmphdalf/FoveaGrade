@@ -1,19 +1,22 @@
-"""EfficientNet-B0 with a 5-class head (transfer learning).
+"""EfficientNet-B0 or B3 with a 5-class head (transfer learning).
 
-backend/app/ai/model_def.py builds the same network for inference; keep the two in step.
+backend/app/ai/model_def.py builds the same networks for inference; keep the two in step.
 """
 
 import torch
 from torch import nn
 from torchvision import models
 
-from retinasense_ml.config import NUM_CLASSES
+from retinasense_ml.config import DEFAULT_ARCHITECTURE, INPUT_SIZES, NUM_CLASSES
 
 
-def build_model(pretrained: bool = True, dropout: float = 0.3) -> nn.Module:
-    weights = models.EfficientNet_B0_Weights.IMAGENET1K_V1 if pretrained else None
-    model = models.efficientnet_b0(weights=weights)
-    in_features = model.classifier[1].in_features  # 1280
+def build_model(
+    architecture: str = DEFAULT_ARCHITECTURE, pretrained: bool = True, dropout: float = 0.3
+) -> nn.Module:
+    if architecture not in INPUT_SIZES:
+        raise ValueError(f"Unknown architecture {architecture!r}; use one of {list(INPUT_SIZES)}")
+    model = models.get_model(architecture, weights="IMAGENET1K_V1" if pretrained else None)
+    in_features = model.classifier[1].in_features  # 1280 for B0, 1536 for B3
     model.classifier = nn.Sequential(nn.Dropout(p=dropout), nn.Linear(in_features, NUM_CLASSES))
     return model
 

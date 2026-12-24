@@ -10,7 +10,12 @@ from sqlalchemy.orm import Session
 from app.ai.gradcam import GradCAMExplainer
 from app.ai.inference import get_predictor
 from app.ai.labels import DR_CLASSES
-from app.ai.preprocessing import ImageValidationError, preprocess, validate_image_bytes
+from app.ai.preprocessing import (
+    DEFAULT_INPUT_SIZE,
+    ImageValidationError,
+    preprocess,
+    validate_image_bytes,
+)
 from app.api.deps import get_current_user, require_roles
 from app.core import errors
 from app.core.config import get_settings
@@ -97,7 +102,11 @@ def create_prediction(
 
         predictor = get_predictor()
         started = time.perf_counter()
-        tensor = preprocess(validated.image)
+        tensor = preprocess(
+            validated.image,
+            size=getattr(predictor, "input_size", DEFAULT_INPUT_SIZE),
+            crop=getattr(predictor, "crop_border", False),
+        )
         output = predictor.predict(tensor)
         elapsed_ms = (time.perf_counter() - started) * 1000
 

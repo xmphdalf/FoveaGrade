@@ -1,4 +1,4 @@
-"""Fine-tune EfficientNet-B0 for 5-class DR grading.
+"""Fine-tune EfficientNet-B3 (or B0) for 5-class DR grading.
 
   python train.py --splits data/splits.csv --images data/images --out models/run1 --version 1.0.0
 
@@ -24,11 +24,12 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from retinasense_ml.config import (
-    ARCHITECTURE,
     CLASS_NAMES,
+    DEFAULT_ARCHITECTURE,
     GRADCAM_TARGET_LAYER,
     IMAGENET_MEAN,
     IMAGENET_STD,
+    INPUT_SIZES,
     NUM_CLASSES,
 )
 from retinasense_ml.data import FundusDataset, load_labels
@@ -86,6 +87,8 @@ def main() -> None:
     ap.add_argument("--images", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--version", default="1.0.0")
+    ap.add_argument("--arch", default=DEFAULT_ARCHITECTURE, choices=list(INPUT_SIZES))
+    ap.add_argument("--no-crop", action="store_true", help="keep the black border")
     ap.add_argument("--epochs", type=int, default=15)
     ap.add_argument("--freeze-epochs", type=int, default=2, help="train only the new head first")
     ap.add_argument("--batch-size", type=int, default=32)
@@ -100,6 +103,7 @@ def main() -> None:
     ap.add_argument("--dataset-name", default="unspecified", help="recorded in model_card.json")
     args = ap.parse_args()
 
+    size, crop = INPUT_SIZES[args.arch], not args.no_crop
     seed_everything(args.seed)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -115,13 +119,15 @@ def main() -> None:
         batch_size=args.batch_size, num_workers=args.num_workers, pin_memory=device.type == "cuda"
     )
     train_loader = DataLoader(
-        FundusDataset(train_df, args.images, train_transform()), shuffle=True, **loader_opts
+        FundusDataset(train_df, args.images, train_transform(size, crop)),
+        shuffle=True,
+        **loader_opts,
     )
     val_loader = DataLoader(
-        FundusDataset(val_df, args.images, eval_transform()), shuffle=False, **loader_opts
+        FundusDataset(val_df, args.images, eval_transform(size, crop)), shuffle=False, **loader_opts
     )
 
-    model = build_model(pretrained=not args.no_pretrained).to(device)
+    model = build_model(args.arch, pretrained=not args.no_pretrained).to(device)
     weights = (
         None if args.no_class_weights else class_weights(train_df["label"].tolist()).to(device)
     )
@@ -163,14 +169,15 @@ def main() -> None:
 
     pd.DataFrame(history).to_csv(out / "history.csv", index=False)
     card = {
-        "name": ARCHITECTURE,
+        "name": args.arch,
         "version": args.version,
-        "architecture": f"{ARCHITECTURE} (ImageNet pretrained, fine-tuned)"
+        "architecture": f"{args.arch} (ImageNet pretrained, fine-tuned)"
         if not args.no_pretrained
-        else f"{ARCHITECTURE} (random init)",
+        else f"{args.arch} (random init)",
         "weights_file": "best.pt",
         "classes": CLASS_NAMES,
-        "input_size": 224,
+        "input_size": size,
+        "crop_border": crop,
         "normalization": {"mean": IMAGENET_MEAN, "std": IMAGENET_STD},
         "gradcam_target_layer": GRADCAM_TARGET_LAYER,
         "dataset": args.dataset_name,

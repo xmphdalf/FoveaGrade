@@ -1,1 +1,1 @@
-"""RetinaSense AI model development: data loading, EfficientNet-B0 transfer learning, evaluation."""
+"""RetinaSense AI model development: data loading, EfficientNet transfer learning, evaluation."""

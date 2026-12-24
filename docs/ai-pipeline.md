@@ -19,11 +19,16 @@ They must stay identical.
 Both training and the web app:
 
 1. convert to RGB,
-2. resize to 224x224 with bilinear filtering,
-3. scale pixel values to 0-1,
-4. normalise with the ImageNet mean and standard deviation.
+2. crop the black border around the retina,
+3. resize to a square with bilinear filtering: 300x300 for EfficientNet-B3, 224x224 for B0,
+4. scale pixel values to 0-1,
+5. normalise with the ImageNet mean and standard deviation.
 
-This matches what EfficientNet-B0's pretrained weights expect. A backend test
+Cropping gives the retina more of the limited pixels, which matters because the early signs of
+DR are tiny. The image size and whether to crop are stored in `model_card.json`, so the web app
+always prepares images the way the loaded model was trained.
+
+This matches what the pretrained weights expect. A backend test
 (`test_training_and_serving_preprocessing_match`) feeds the same image through both code paths
 and fails if the results differ, because a silent mismatch here would make a good model look
 bad in the app.
@@ -31,20 +36,21 @@ bad in the app.
 Training adds random flips, rotations up to 20 degrees and small brightness/contrast changes. These
 are applied only to training images, never at evaluation or in the app.
 
-No fundus-specific steps, such as cropping the black border or Ben Graham's contrast
-normalisation, have been added yet. If experiments show they help, they must be added to both
+Other fundus-specific steps, such as Ben Graham's contrast normalisation, have not been added.
+If experiments show they help, they must be added to both
 `ml/retinasense_ml/transforms.py` and `backend/app/ai/preprocessing.py`.
 
 ## Model
 
-EfficientNet-B0 from torchvision with ImageNet weights. The original
+EfficientNet-B3 from torchvision with ImageNet weights, with the smaller EfficientNet-B0 as the
+baseline to compare it against. Which one to use is decided on the validation split. The original
 1000-class head is replaced with dropout (0.3) and a linear layer to 5 outputs.
 
 Training (`ml/train.py`):
 
 - First 2 epochs: only the new head is trained, so the random head does not wreck the
   pretrained features. After that the whole network is trained.
-- AdamW, learning rate 3e-4 with cosine decay, batch size 32.
+- AdamW, learning rate 3e-4 with cosine decay, batch size 32 by default.
 - Cross-entropy weighted by inverse class frequency, because DR datasets are dominated by
   grade 0.
 - After each epoch, quadratic weighted kappa is measured on the validation set and the best
@@ -53,6 +59,9 @@ Training (`ml/train.py`):
 - Training stops early if kappa has not improved for 4 epochs.
 
 ## Splitting the data
+
+Before splitting, `ml/split_data.py` removes byte-identical copies of the same image, so a copy
+cannot sit in both train and test. Copies that carry different grades are all removed.
 
 `ml/split_data.py` makes one fixed 70/15/15 split, stratified by grade, and saves it to a CSV,
 so every training run and the final evaluation use the same images. When the label file has a
@@ -75,7 +84,8 @@ dashboard displays.
   image's pixels, so the same image always gets the same answer. It exists so the rest of the
   app can be built and tested without a model. Its results are flagged everywhere.
 - `TorchPredictor` (`AI_BACKEND=torch`) rebuilds the network from `model_def.py`, loads
-  `best.pt`, and reads `model_card.json` for the version and test metrics.
+  `best.pt`, and reads `model_card.json` for the network, image preparation, version and test
+  metrics.
 
 The predictor is created once when the backend starts.
 
@@ -83,16 +93,16 @@ The predictor is created once when the backend starts.
 
 `backend/app/ai/gradcam.py`, computed for the predicted class on every real analysis:
 
-1. Hooks on the last convolutional block (`features.8`, a 7x7 feature map for a 224 input)
+1. Hooks on the last convolutional block (`features.8`; a 7x7 feature map for B0, 10x10 for B3)
    record its activations on the forward pass and their gradients on the backward pass.
 2. The score of the predicted class is back-propagated.
 3. Each of the block's channels is weighted by the average of its gradient. The weighted sum,
    with negative values set to zero, is the class activation map.
-4. The 7x7 map is scaled up to the photo's size, normalised to 0-1, coloured with OpenCV's JET
+4. The map is normalised to 0-1, scaled up to the part of the photo the model saw, coloured with OpenCV's JET
    colour map, and blended with the photo (40% heatmap, 60% photo) for the overlay.
 
 Red and yellow areas are where the evidence for the predicted grade came from. Because the map
-starts at 7x7 it is coarse; it points at regions, it does not outline individual lesions. Keep
+starts that small it is coarse; it points at regions, it does not outline individual lesions. Keep
 that in mind whenever the heatmap is shown.
 
 The model is shared between requests and Grad-CAM attaches hooks to it, so prediction and

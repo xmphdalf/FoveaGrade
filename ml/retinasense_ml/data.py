@@ -14,6 +14,7 @@ Standard label CSV used by every script (one row per image):
 `prepare_labels.py` converts common public dataset formats into this layout.
 """
 
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -41,6 +42,23 @@ def load_labels(csv_path: str | Path) -> pd.DataFrame:
 def check_images_exist(df: pd.DataFrame, images_dir: str | Path) -> list[str]:
     images_dir = Path(images_dir)
     return [name for name in df["image"] if not (images_dir / name).is_file()]
+
+
+def drop_duplicates(df: pd.DataFrame, images_dir: str | Path) -> tuple[pd.DataFrame, int, int]:
+    """Remove byte-identical image files, so a copy cannot end up in both train and test.
+
+    Copies with the same grade are reduced to one. When copies disagree on the grade there is
+    no way to tell which is right, so all of them are removed.
+    Returns the cleaned table, the number of extra copies and the number of conflicting rows.
+    """
+    images_dir = Path(images_dir)
+    digest = df["image"].map(
+        lambda name: hashlib.sha256((images_dir / name).read_bytes()).hexdigest()
+    )
+    conflicting = df.groupby(digest)["label"].transform("nunique") > 1
+    extra = digest.duplicated() & ~conflicting
+    clean = df[~conflicting & ~extra].reset_index(drop=True)
+    return clean, int(extra.sum()), int(conflicting.sum())
 
 
 def split_dataset(

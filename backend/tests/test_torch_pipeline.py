@@ -15,7 +15,7 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("torchvision")
 pytest.importorskip("cv2")
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageOps  # noqa: E402
 
 from app.ai.gradcam import GradCAMExplainer  # noqa: E402
 from app.ai.inference import TorchPredictor  # noqa: E402
@@ -123,7 +123,36 @@ def test_failed_analysis_leaves_no_files(client, user_headers, monkeypatch):
     assert client.get("/api/predictions", headers=user_headers).json() == []
 
 
-def test_training_and_serving_preprocessing_match():
+def test_b3_with_border_crop(tmp_path):
+    """The network, image size and cropping all come from model_card.json."""
+    torch.save(build_inference_model("efficientnet_b3").state_dict(), tmp_path / "best.pt")
+    (tmp_path / "model_card.json").write_text(
+        json.dumps({"name": "efficientnet_b3", "input_size": 300, "crop_border": True})
+    )
+    predictor = TorchPredictor(tmp_path / "best.pt", "efficientnet_b0", "0")
+    original = Image.new("RGB", (800, 400), "black")
+    original.paste((150, 60, 30), (200, 0, 600, 400))
+    tensor = preprocess(original, predictor.input_size, predictor.crop_border)
+    assert tensor.shape == (3, 300, 300)
+    assert len(predictor.predict(tensor).probabilities) == 5
+
+    explainer = GradCAMExplainer(predictor)
+    assert explainer.explain(tensor, original, target_class=0).cam.shape == (10, 10)
+    # A fully active map colours the retina and leaves the cropped border at the zero colour.
+    heatmap, _ = explainer._render(np.ones((10, 10), np.float32), original, (200, 0, 600, 400))
+    pixels = np.asarray(heatmap).astype(int)
+    assert (pixels[:, :200] == pixels[0, 0]).all() and (pixels[:, 600:] == pixels[0, 0]).all()
+    assert np.abs(pixels[:, 200:600] - pixels[200, 400]).max() <= 8  # interpolation rounding
+    assert np.abs(pixels[200, 400] - pixels[0, 0]).max() > 100
+
+
+def test_unknown_architecture_is_rejected():
+    with pytest.raises(ValueError):
+        build_inference_model("resnet50")
+
+
+@pytest.mark.parametrize("size, crop", [(224, False), (300, True)])
+def test_training_and_serving_preprocessing_match(size, crop):
     """ml/ eval transform and backend preprocess must give the same tensor."""
     ml_dir = Path(__file__).resolve().parents[2] / "ml"
     if not ml_dir.is_dir():
@@ -135,7 +164,8 @@ def test_training_and_serving_preprocessing_match():
         sys.path.remove(str(ml_dir))
     rng = np.random.default_rng(0)
     img = Image.fromarray(rng.integers(0, 255, (600, 800, 3), dtype=np.uint8))
-    a = eval_transform()(img).numpy()
-    b = preprocess(img)
+    img = ImageOps.expand(img, border=(120, 40), fill="black")
+    a = eval_transform(size, crop)(img).numpy()
+    b = preprocess(img, size, crop)
     assert a.shape == b.shape
     assert np.abs(a - b).max() < 1e-4

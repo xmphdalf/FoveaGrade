@@ -1,5 +1,6 @@
 """Quick checks for the training code. Run from ml/:  python -m pytest tests"""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -8,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from retinasense_ml.data import split_dataset
+from retinasense_ml.data import drop_duplicates, split_dataset
 from retinasense_ml.metrics import compute_metrics
 
 ML_DIR = Path(__file__).resolve().parents[1]
@@ -47,8 +48,19 @@ def test_split_without_patient_ids_is_stratified():
     assert (counts["test"] > 0).all() and (counts["val"] > 0).all()
 
 
+def test_duplicates_are_removed(tmp_path):
+    files = {"a.png": b"1", "a_copy.png": b"1", "b.png": b"2", "b_other.png": b"2", "c.png": b"3"}
+    for name, content in files.items():
+        (tmp_path / name).write_bytes(content)
+    df = pd.DataFrame({"image": list(files), "label": [0, 0, 1, 3, 4]})
+    clean, copies, conflicts = drop_duplicates(df, tmp_path)
+    assert clean["image"].tolist() == ["a.png", "c.png"]
+    assert (copies, conflicts) == (1, 2)
+
+
 @pytest.mark.slow
-def test_end_to_end_scripts(tmp_path):
+@pytest.mark.parametrize("arch, size", [("efficientnet_b0", 224), ("efficientnet_b3", 300)])
+def test_end_to_end_scripts(tmp_path, arch, size):
     """make_sample_data -> split_data -> train (1 epoch, random init) -> evaluate."""
     pytest.importorskip("torch")
 
@@ -74,6 +86,8 @@ def test_end_to_end_scripts(tmp_path):
         str(data / "images"),
         "--out",
         str(model),
+        "--arch",
+        arch,
         "--epochs",
         "1",
         "--batch-size",
@@ -98,6 +112,6 @@ def test_end_to_end_scripts(tmp_path):
     assert (model / "best.pt").is_file()
     assert (results / "model" / "metrics.json").is_file()
     assert (results / "model" / "confusion_matrix.png").is_file()
-    import json
-
-    assert json.loads((model / "model_card.json").read_text())["test_metrics"]["n_samples"] > 0
+    card = json.loads((model / "model_card.json").read_text())
+    assert card["test_metrics"]["n_samples"] > 0
+    assert (card["name"], card["input_size"], card["crop_border"]) == (arch, size, True)

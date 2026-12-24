@@ -79,9 +79,10 @@ class StubPredictor:
 
 
 class TorchPredictor:
-    """EfficientNet-B0 fine-tuned for 5-class DR grading (trained with ml/train.py).
+    """EfficientNet fine-tuned for 5-class DR grading (trained with ml/train.py).
 
-    Reads `model_card.json` next to the weights file for the version and evaluation results.
+    Reads `model_card.json` next to the weights file for the network, image
+    preparation, version and evaluation results.
     The model runs on CPU by default; one lock serialises inference and Grad-CAM, because
     Grad-CAM attaches hooks to the shared model.
     """
@@ -107,10 +108,11 @@ class TorchPredictor:
         self.evaluation_metrics = card.get("test_metrics")
         self.target_layer = card.get("gradcam_target_layer", "features.8")
         self.input_size = int(card.get("input_size", 224))
+        self.crop_border = bool(card.get("crop_border", False))
         self.device = torch.device(device)
         self.lock = threading.Lock()
 
-        model = build_inference_model()
+        model = build_inference_model(self.model_name)
         state = torch.load(weights_path, map_location="cpu", weights_only=True)
         model.load_state_dict(state)
         self.model = model.to(self.device).eval()

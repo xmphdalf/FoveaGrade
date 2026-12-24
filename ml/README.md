@@ -9,9 +9,10 @@ This file is the how-to.
 | File | What it does |
 | --- | --- |
 | `prepare_labels.py` | converts a dataset's label file into the format the scripts use: `image,label,patient_id` |
-| `split_data.py` | makes the fixed train/validation/test split and prints the class counts |
-| `train.py` | fine-tunes EfficientNet-B0 and saves `best.pt`, `model_card.json`, `history.csv` |
+| `split_data.py` | removes duplicate images, makes the fixed train/validation/test split and prints the class counts |
+| `train.py` | fine-tunes EfficientNet-B3 (or B0) and saves `best.pt`, `model_card.json`, `history.csv` |
 | `evaluate.py` | scores the model on the test split; writes `results/<run>/` |
+| `run_aptos.sh` | trains B0 and B3 on APTOS 2019 and compares them on the validation split |
 | `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
 | `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
 | `retinasense_ml/` | code shared by the scripts |
@@ -53,7 +54,20 @@ has no patient ids, so the split cannot keep a patient's two eyes together; note
 `DATASET_CARD.md`. EyePACS (Kaggle Diabetic Retinopathy Detection, 2015) is much larger and
 does have patient ids, which `split_data.py` uses.
 
-With your own GPU the steps are the same as in the notebook:
+### On a Mac with Apple silicon, or your own NVIDIA GPU
+
+Join the [APTOS 2019 competition](https://www.kaggle.com/c/aptos2019-blindness-detection),
+download its data (several GB), unzip it, then run:
+
+```bash
+./run_aptos.sh /path/to/aptos2019-blindness-detection
+```
+
+It installs the requirements, trains EfficientNet-B0 as a baseline and EfficientNet-B3, and
+prints both validation scores. PyTorch uses the Mac's GPU automatically; the first line of
+each run says `Device mps`. A finished run is skipped when the script is started again.
+
+The same steps one by one:
 
 ```bash
 python prepare_labels.py --format aptos --input data/aptos/train.csv --output data/labels.csv
@@ -70,6 +84,8 @@ looking at test results, the test set stops being unseen data.
 
 | Option | Default | Notes |
 | --- | --- | --- |
+| `--arch` | efficientnet_b3 | or `efficientnet_b0`, smaller and faster |
+| `--no-crop` | off | keeps the black border around the retina |
 | `--epochs` | 15 | early stopping usually ends sooner |
 | `--freeze-epochs` | 2 | epochs that train only the new head |
 | `--batch-size` | 32 | lower it if the GPU runs out of memory |
