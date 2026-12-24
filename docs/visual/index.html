@@ -232,8 +232,8 @@ svg .e{text-anchor:end}
     <li><button type="button" data-c="EfficientNet-B3 with ImageNet weights. Its 1000-class head is swapped for dropout and a 5-grade output." data-n="The smaller EfficientNet-B0 (224 x 224) is trained the same way as a baseline." data-t="4200">Model</button></li>
     <li><button type="button" data-c="Two warm-up epochs train only the new head. Then the whole network learns." data-n="AdamW, learning rate 3e-4 with cosine decay, batch size 32." data-t="4600">Fine-tune</button></li>
     <li><button type="button" data-c="Rare grades weigh more in the loss, so answering 'No DR' every time doesn't pay off." data-t="4200">Weighted loss</button></li>
-    <li><button type="button" data-c="Kappa on the validation set after every epoch. The best epoch is saved; 4 epochs without gain stop training." data-n="Illustrative curve: no model has been trained yet. Kappa punishes near misses (Mild for Moderate) less than far ones." data-t="5200">Validate</button></li>
-    <li><button type="button" data-c="One run on the untouched test set: scores per grade, kappa, confusion matrix, referable-DR sensitivity." data-n="Illustrative pattern, not real results." data-t="4600">Test once</button></li>
+    <li><button type="button" data-c="Kappa on the validation set after every epoch. The best epoch is saved; 4 epochs without gain stop training." data-n="Illustrative curve, not the real training run. Kappa punishes near misses (Mild for Moderate) less than far ones." data-t="5200">Validate</button></li>
+    <li><button type="button" data-c="One run on the untouched test set: scores per grade, kappa, confusion matrix, referable-DR sensitivity." data-n="Illustrative pattern. The real test results are in the README: kappa 0.913." data-t="4600">Test once</button></li>
     <li><button type="button" data-c="Only two files cross into the app: the weights (best.pt) and the model card." data-t="4000">Hand-off</button></li>
    </ol></div>
    <div class="stagebox">
@@ -798,7 +798,7 @@ svg .e{text-anchor:end}
     <li><b>ml/README.md</b> how to train</li>
    </ul>
   </div>
-  <p class="warn">FoveaGrade is a prototype. It is not a medical device, and its output is not a diagnosis. Training curves and matrices on this page are illustrative: no model has been trained yet.</p>
+  <p class="warn">FoveaGrade is a prototype. It is not a medical device, and its output is not a diagnosis. Training curves and matrices on this page are illustrative; the real test results are in the README.</p>
  </div>
 </footer>
 

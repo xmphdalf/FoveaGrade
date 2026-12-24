@@ -14,10 +14,37 @@ The app is complete end to end: accounts for admins, users and radiologists, ima
 validation, results with probabilities and Grad-CAM, history, the radiologist review flow, and
 the admin dashboard. All automated tests and the Postman collection pass.
 
-What is still missing is a trained model. Until one is trained (see [ml/README.md](ml/README.md)),
-the backend runs with a placeholder predictor. Its results are marked "Demo output" in the app
-and `is_stub: true` in the API, and they mean nothing. There are no accuracy figures yet; the
-only numbers worth quoting are the ones `ml/evaluate.py` produces on the test split.
+The grading model is an EfficientNet-B3 trained on APTOS 2019. The weights are not in the
+repository, so a fresh checkout runs with a placeholder predictor: its results are marked "Demo
+output" in the app and `is_stub: true` in the API, and they mean nothing. To use a real model,
+train it with [ml/README.md](ml/README.md) and connect it as described in
+[docs/setup.md](docs/setup.md).
+
+## Results
+
+EfficientNet-B3, scored once on 526 held-out APTOS 2019 images:
+
+| Metric | Value |
+| --- | --- |
+| Quadratic weighted kappa | 0.913 |
+| Accuracy | 83.8% |
+| Macro F1 | 0.710 |
+| Referable DR (grade 2 or above) | sensitivity 85.4%, specificity 95.3% |
+
+| Grade | Images | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- |
+| No DR | 270 | 0.985 | 0.974 | 0.980 |
+| Mild | 51 | 0.507 | 0.686 | 0.583 |
+| Moderate | 138 | 0.752 | 0.768 | 0.760 |
+| Severe | 26 | 0.688 | 0.423 | 0.524 |
+| Proliferative | 41 | 0.788 | 0.634 | 0.703 |
+
+![Confusion matrix on the test split](ml/results/aptos_efficientnet_b3/confusion_matrix.png)
+
+The model is weakest on severe cases, which are rare in the training data, and it misses about
+15% of the cases that should be referred. It has not been tested on images from other hospitals
+or cameras, where results are usually worse. How it was trained and compared is in
+[docs/ai-pipeline.md](docs/ai-pipeline.md#results).
 
 ## Quick start
 

@@ -16,7 +16,7 @@ This file is the how-to.
 | `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
 | `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
 | `foveagrade_ml/` | code shared by the scripts |
-| `DATASET_CARD.md` | to fill in before training |
+| `DATASET_CARD.md` | the data behind the current model; update it when you train on something else |
 
 ## Set up
 
@@ -100,5 +100,6 @@ Copy `models/run1/best.pt` and `models/run1/model_card.json` to the machine runn
 backend and follow "Using a trained model" in [docs/setup.md](../docs/setup.md).
 
 `data/` and `models/` are ignored by git because they are too large. Commit `results/run1/`
-(metrics and confusion matrix) and the filled-in `DATASET_CARD.md`, so the results can be traced back to
+(metrics and confusion matrix, not `predictions.csv`, because the APTOS rules do not allow
+sharing its labels) and the filled-in `DATASET_CARD.md`, so the results can be traced back to
 the data they came from.

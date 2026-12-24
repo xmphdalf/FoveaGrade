@@ -24,6 +24,9 @@ ml/data/*
 !ml/data/.gitkeep
 ml/models/*
 !ml/models/.gitkeep
+
+# per-image labels: the APTOS rules do not allow redistributing them
+ml/results/**/predictions.csv
 *.pt
 *.pth
 

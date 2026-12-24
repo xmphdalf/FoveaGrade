@@ -1,0 +1,86 @@
+{
+  "n_samples": 526,
+  "accuracy": 0.8384030418250951,
+  "quadratic_weighted_kappa": 0.9126840121272205,
+  "macro_precision": 0.7438833881855065,
+  "macro_recall": 0.6971375580894638,
+  "macro_f1": 0.7098436038695545,
+  "weighted_f1": 0.8393713825601494,
+  "per_class": {
+    "No Diabetic Retinopathy": {
+      "precision": 0.9850187265917603,
+      "recall": 0.9740740740740741,
+      "f1": 0.9795158286778398,
+      "support": 270
+    },
+    "Mild Diabetic Retinopathy": {
+      "precision": 0.5072463768115942,
+      "recall": 0.6862745098039216,
+      "f1": 0.5833333333333334,
+      "support": 51
+    },
+    "Moderate Diabetic Retinopathy": {
+      "precision": 0.75177304964539,
+      "recall": 0.7681159420289855,
+      "f1": 0.7598566308243727,
+      "support": 138
+    },
+    "Severe Diabetic Retinopathy": {
+      "precision": 0.6875,
+      "recall": 0.4230769230769231,
+      "f1": 0.5238095238095238,
+      "support": 26
+    },
+    "Proliferative Diabetic Retinopathy": {
+      "precision": 0.7878787878787878,
+      "recall": 0.6341463414634146,
+      "f1": 0.7027027027027027,
+      "support": 41
+    }
+  },
+  "referable_dr": {
+    "sensitivity": 0.8536585365853658,
+    "specificity": 0.9532710280373832
+  },
+  "confusion_matrix": [
+    [
+      263,
+      6,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      35,
+      14,
+      0,
+      0
+    ],
+    [
+      2,
+      26,
+      106,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      9,
+      11,
+      5
+    ],
+    [
+      0,
+      1,
+      11,
+      3,
+      26
+    ]
+  ],
+  "split": "test",
+  "avg_inference_ms_per_image": 327.15,
+  "device": "cpu",
+  "evaluated_at": "2026-12-24T17:37:56+00:00"
+}

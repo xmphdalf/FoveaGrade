@@ -76,6 +76,28 @@ matrix, and sensitivity and specificity for referable DR (grade 2 or above). It 
 inference per image. The headline numbers are copied into `model_card.json`, which the admin
 dashboard displays.
 
+## Results
+
+Both networks were trained on the same APTOS 2019 split (2,452 training images) and compared on
+the 526 validation images:
+
+| Network | Kappa | Accuracy | Macro F1 | Best epoch |
+| --- | --- | --- | --- | --- |
+| EfficientNet-B0 | 0.887 | 0.816 | 0.656 | 9 of 13 |
+| EfficientNet-B3 | 0.903 | 0.837 | 0.669 | 14 of 15 |
+
+B3 was chosen, then scored once on the 526 test images: kappa 0.913, accuracy 0.838, macro F1
+0.710. The full scores are in `ml/results/aptos_efficientnet_b3/`.
+
+- Most errors are one grade off. None of the 67 severe or proliferative test images was graded
+  No DR, and two were graded Mild.
+- 30 of the 205 test images at grade 2 or above were graded below 2, most of them moderate
+  cases graded Mild.
+- B3 reached 96% accuracy on its training images, so it overfits. More data, for example
+  pretraining on EyePACS, is the most promising next step.
+- The split is random within one dataset, so these numbers say nothing about other hospitals
+  or cameras.
+
 ## Inference in the app
 
 `backend/app/ai/inference.py` has two predictors behind one interface:
