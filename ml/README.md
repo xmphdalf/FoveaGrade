@@ -15,7 +15,7 @@ This file is the how-to.
 | `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
 | `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
 | `retinasense_ml/` | code shared by the scripts |
-| `DATASET_CARD.md` | to fill in before training (SRD §21) |
+| `DATASET_CARD.md` | to fill in before training (SRD section 21) |
 
 ## Set up
 
@@ -48,7 +48,7 @@ is Kaggle: upload this folder as a Kaggle dataset, open `notebooks/train_on_kagg
 switch the accelerator to GPU and run the cells in order.
 
 Our suggested starting dataset is APTOS 2019 Blindness Detection on Kaggle: about 3,700 fundus
-images graded 0–4. You have to join that Kaggle competition before its data can be used. It
+images graded 0-4. You have to join that Kaggle competition before its data can be used. It
 has no patient ids, so the split cannot keep a patient's two eyes together; note that in
 `DATASET_CARD.md`. EyePACS (Kaggle Diabetic Retinopathy Detection, 2015) is much larger and
 does have patient ids, which `split_data.py` uses.

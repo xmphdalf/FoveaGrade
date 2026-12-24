@@ -25,7 +25,7 @@ export default function PredictionView({ p }: { p: PredictionDetail }) {
             className="aspect-square w-full rounded-lg object-contain bg-black"
           />
           <p className="mt-2 text-xs text-slate-500">
-            {p.image.original_filename} · {p.image.width}×{p.image.height}px ·{" "}
+            {p.image.original_filename} | {p.image.width}x{p.image.height}px |{" "}
             {(p.image.size_bytes / 1024).toFixed(0)} KB
           </p>
         </div>
@@ -76,9 +76,9 @@ export default function PredictionView({ p }: { p: PredictionDetail }) {
             <dt>Analysed</dt>
             <dd>{formatDate(p.created_at)}</dd>
             <dt>Model</dt>
-            <dd>{p.model_version ? `${p.model_version.name} ${p.model_version.version}` : "–"}</dd>
+            <dd>{p.model_version ? `${p.model_version.name} ${p.model_version.version}` : "-"}</dd>
             <dt>Processing time</dt>
-            <dd>{p.inference_ms != null ? `${p.inference_ms.toFixed(0)} ms` : "–"}</dd>
+            <dd>{p.inference_ms != null ? `${p.inference_ms.toFixed(0)} ms` : "-"}</dd>
             {p.user_email && (
               <>
                 <dt>Uploaded by</dt>

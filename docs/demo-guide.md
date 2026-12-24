@@ -1,7 +1,7 @@
 # Demo guide
 
 A plan for the final demonstration, about ten minutes, that walks through every success
-criterion in SRD §29.
+criterion in SRD section 29.
 
 ## The day before
 
@@ -38,7 +38,7 @@ criterion in SRD §29.
   in the SRD.
 - Why kappa? The grades are ordered; confusing Mild with Moderate is less wrong than confusing
   No DR with Proliferative, and kappa accounts for that.
-- What does Grad-CAM show? Where the model's evidence came from, at a coarse 7×7 resolution.
+- What does Grad-CAM show? Where the model's evidence came from, at a coarse 7x7 resolution.
   It is not a lesion map.
 - How did you avoid data leakage? A fixed split saved to CSV, grouped by patient when the
   dataset has patient ids. Say which dataset you used and whether it had them.

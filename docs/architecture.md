@@ -5,22 +5,22 @@ PostgreSQL database and a folder for image files. The AI code runs inside the ba
 There are no separate services.
 
 ```
-Browser ── React app (Vite dev server, or nginx in Docker)
-              │  JSON over HTTP, JWT in the Authorization header
-              ▼
-          FastAPI backend
-              ├── auth and role checks        app/api/deps.py
-              ├── routes                      app/api/routes/
-              ├── AI pipeline (in process)    app/ai/
-              ├── PostgreSQL                  app/models/, alembic/
-              └── file storage                backend/storage/ (not web-accessible)
+Browser --> React app (Vite dev server, or nginx in Docker)
+                |  JSON over HTTP, JWT in the Authorization header
+                v
+            FastAPI backend
+                +-- auth and role checks        app/api/deps.py
+                +-- routes                      app/api/routes/
+                +-- AI pipeline (in process)    app/ai/
+                +-- PostgreSQL                  app/models/, alembic/
+                +-- file storage                backend/storage/ (not web-accessible)
 ```
 
 ## Backend layout
 
 | Folder | Contents |
 | --- | --- |
-| `app/core/` | settings from environment variables, password hashing, JWT, the error messages from SRD §20 |
+| `app/core/` | settings from environment variables, password hashing, JWT, the error messages from SRD section 20 |
 | `app/db/` | SQLAlchemy engine and session |
 | `app/models/` | the tables (see database.md) |
 | `app/schemas/` | Pydantic request and response models |
@@ -53,7 +53,7 @@ sends them back to their own dashboard; the backend refuses the request anyway.
    short side. Nothing reaches the model until these checks pass.
 3. The file is saved under a random name (`u<user id>_<uuid>.jpg`), so two users can never
    overwrite each other's images.
-4. The image is resized to 224×224 and normalised the same way as in training.
+4. The image is resized to 224x224 and normalised the same way as in training.
 5. The model returns five probabilities. The highest one is the predicted grade.
 6. Grad-CAM is computed for that grade and saved as two PNGs, a heatmap and an overlay.
 7. The image record, prediction, five probability rows and the Grad-CAM record are committed
@@ -64,7 +64,7 @@ The model is loaded once when the backend starts, not on every request.
 
 ## Security
 
-These are the measures behind SRD §14.3 and §18.
+These are the measures behind SRD section 14.3 and section 18.
 
 **Passwords** are hashed with bcrypt and never returned by the API. Validation errors do not
 echo submitted values back, so a password typed into the wrong field is not reflected.

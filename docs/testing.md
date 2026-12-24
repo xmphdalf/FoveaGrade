@@ -25,7 +25,7 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs the lint checks, 
 tests on PostgreSQL, the migration up and down, and the frontend build on every push and pull
 request.
 
-## Where each SRD §19 item is tested
+## Where each SRD section 19 item is tested
 
 ### 19.1 Functional
 

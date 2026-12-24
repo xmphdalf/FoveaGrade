@@ -22,7 +22,7 @@ export default function ReviewPage() {
         </Link>
       </div>
       <ErrorBox>{error}</ErrorBox>
-      {loading && <p className="text-sm text-slate-500">Loading…</p>}
+      {loading && <p className="text-sm text-slate-500">Loading...</p>}
       {data && (
         <div className="grid gap-6 xl:grid-cols-3">
           <div className="xl:col-span-2">
@@ -137,7 +137,7 @@ function ReviewForm({ prediction, onDone }: { prediction: PredictionDetail; onDo
         />
       </div>
       <button className="btn-primary w-full" disabled={busy}>
-        {busy ? "Submitting…" : "Submit assessment"}
+        {busy ? "Submitting..." : "Submit assessment"}
       </button>
     </form>
   );

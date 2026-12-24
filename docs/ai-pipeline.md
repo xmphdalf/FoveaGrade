@@ -19,8 +19,8 @@ They must stay identical.
 Both training and the web app:
 
 1. convert to RGB,
-2. resize to 224×224 with bilinear filtering,
-3. scale pixel values to 0–1,
+2. resize to 224x224 with bilinear filtering,
+3. scale pixel values to 0-1,
 4. normalise with the ImageNet mean and standard deviation.
 
 This matches what EfficientNet-B0's pretrained weights expect. A backend test
@@ -28,7 +28,7 @@ This matches what EfficientNet-B0's pretrained weights expect. A backend test
 and fails if the results differ, because a silent mismatch here would make a good model look
 bad in the app.
 
-Training adds random flips, rotations up to 20° and small brightness/contrast changes. These
+Training adds random flips, rotations up to 20 degrees and small brightness/contrast changes. These
 are applied only to training images, never at evaluation or in the app.
 
 We have not added fundus-specific steps such as cropping the black border or Ben Graham's
@@ -58,7 +58,7 @@ Training (`ml/train.py`):
 so every training run and the final evaluation use the same images. When the label file has a
 `patient_id` column, all images of a patient go to the same split. Without that, the two eyes of
 one patient can end up in train and test, which inflates test scores (the data leakage the SRD
-warns about in §21). APTOS 2019 does not provide patient ids; EyePACS does.
+warns about in section 21). APTOS 2019 does not provide patient ids; EyePACS does.
 
 ## Evaluation
 
@@ -84,16 +84,16 @@ The predictor is created once when the backend starts.
 
 `backend/app/ai/gradcam.py`, computed for the predicted class on every real analysis:
 
-1. Hooks on the last convolutional block (`features.8`, a 7×7 feature map for a 224 input)
+1. Hooks on the last convolutional block (`features.8`, a 7x7 feature map for a 224 input)
    record its activations on the forward pass and their gradients on the backward pass.
 2. The score of the predicted class is back-propagated.
 3. Each of the block's channels is weighted by the average of its gradient. The weighted sum,
    with negative values set to zero, is the class activation map.
-4. The 7×7 map is scaled up to the photo's size, normalised to 0–1, coloured with OpenCV's JET
+4. The 7x7 map is scaled up to the photo's size, normalised to 0-1, coloured with OpenCV's JET
    colour map, and blended with the photo (40% heatmap, 60% photo) for the overlay.
 
 Red and yellow areas are where the evidence for the predicted grade came from. Because the map
-starts at 7×7 it is coarse; it points at regions, it does not outline individual lesions. We
+starts at 7x7 it is coarse; it points at regions, it does not outline individual lesions. We
 should say this whenever we show it.
 
 The model is shared between requests and Grad-CAM attaches hooks to it, so prediction and

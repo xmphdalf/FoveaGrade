@@ -66,7 +66,7 @@ export const api = {
   blobUrl: async (path: string) => URL.createObjectURL(await (await request(path)).blob()),
 };
 
-export const formatPercent = (p: number | null | undefined) => (p == null ? "–" : `${(p * 100).toFixed(1)}%`);
+export const formatPercent = (p: number | null | undefined) => (p == null ? "-" : `${(p * 100).toFixed(1)}%`);
 
 export const formatDate = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "–";
+  iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "-";

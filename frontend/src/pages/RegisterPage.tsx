@@ -75,7 +75,7 @@ export default function RegisterPage() {
         <p className="-mt-2 text-xs text-slate-500">At least 8 characters, with a letter and a number.</p>
         {field("confirm", "Confirm password", "password", { required: true, autoComplete: "new-password" })}
         <button className="btn-primary w-full" disabled={busy}>
-          {busy ? "Creating account…" : "Register"}
+          {busy ? "Creating account..." : "Register"}
         </button>
         <p className="text-center text-sm text-slate-600">
           Already registered?{" "}

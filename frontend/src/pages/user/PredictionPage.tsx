@@ -20,7 +20,7 @@ export default function PredictionPage() {
         </Link>
       </div>
       <ErrorBox>{error}</ErrorBox>
-      {loading && <p className="text-sm text-slate-500">Loading…</p>}
+      {loading && <p className="text-sm text-slate-500">Loading...</p>}
       {data && <PredictionView p={data} />}
     </div>
   );

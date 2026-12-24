@@ -95,12 +95,12 @@ export default function NewAnalysisPage() {
         />
         {file && (
           <p className="text-sm text-slate-600">
-            {file.name} · {(file.size / 1024).toFixed(0)} KB
+            {file.name} | {(file.size / 1024).toFixed(0)} KB
           </p>
         )}
         <div className="flex gap-3">
           <button className="btn-primary" disabled={!file || busy} onClick={analyse}>
-            {busy ? "Analysing…" : "Start analysis"}
+            {busy ? "Analysing..." : "Start analysis"}
           </button>
           {file && !busy && (
             <button

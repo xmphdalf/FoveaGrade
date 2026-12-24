@@ -21,14 +21,14 @@ export default function AdminDashboard() {
       </div>
       <ErrorBox>{stats.error}</ErrorBox>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Users (active / total)" value={s ? `${s.active_users} / ${s.total_users}` : "–"} />
-        <Stat label="Analyses" value={s?.total_predictions ?? "–"} />
-        <Stat label="Analyses, last 7 days" value={s?.predictions_last_7_days ?? "–"} />
-        <Stat label="Awaiting review" value={s?.pending_reviews ?? "–"} />
+        <Stat label="Users (active / total)" value={s ? `${s.active_users} / ${s.total_users}` : "-"} />
+        <Stat label="Analyses" value={s?.total_predictions ?? "-"} />
+        <Stat label="Analyses, last 7 days" value={s?.predictions_last_7_days ?? "-"} />
+        <Stat label="Awaiting review" value={s?.pending_reviews ?? "-"} />
       </div>
       {s && (
         <p className="text-sm text-slate-600">
-          {s.users_by_role.user} users · {s.users_by_role.radiologist} radiologists · {s.users_by_role.admin}{" "}
+          {s.users_by_role.user} users, {s.users_by_role.radiologist} radiologists, {s.users_by_role.admin}{" "}
           admins
         </p>
       )}
@@ -208,7 +208,7 @@ function PredictionsPanel() {
       <h2 className="mb-3 text-lg font-semibold">All analyses</h2>
       <ErrorBox>{error}</ErrorBox>
       {loading ? (
-        <p className="text-sm text-slate-500">Loading…</p>
+        <p className="text-sm text-slate-500">Loading...</p>
       ) : (
         <PredictionTable rows={data ?? []} showUser linkTo={(p) => `/predictions/${p.id}`} />
       )}
@@ -230,7 +230,7 @@ function ModelsPanel() {
           <li key={m.id} className="py-3 text-sm">
             <span className="font-medium">{m.name}</span> {m.version}{" "}
             {m.is_stub && <Badge tone="amber">placeholder</Badge>}
-            <div className="text-slate-500">Architecture: {m.architecture ?? "–"}</div>
+            <div className="text-slate-500">Architecture: {m.architecture ?? "-"}</div>
             <Metrics raw={m.evaluation_metrics} />
           </li>
         ))}
@@ -247,11 +247,11 @@ function Metrics({ raw }: { raw: string | null }) {
   } catch {
     return <div className="text-slate-500">Evaluation: {raw}</div>;
   }
-  const pct = (v: unknown) => (typeof v === "number" ? `${(v * 100).toFixed(1)}%` : "–");
-  const num = (v: unknown) => (typeof v === "number" ? v.toFixed(3) : "–");
+  const pct = (v: unknown) => (typeof v === "number" ? `${(v * 100).toFixed(1)}%` : "-");
+  const num = (v: unknown) => (typeof v === "number" ? v.toFixed(3) : "-");
   return (
     <div className="mt-1 grid grid-cols-2 gap-x-4 text-slate-600 sm:grid-cols-4">
-      <span>Test images: {String(m.n_samples ?? "–")}</span>
+      <span>Test images: {String(m.n_samples ?? "-")}</span>
       <span>Accuracy: {pct(m.accuracy)}</span>
       <span>Kappa (QWK): {num(m.quadratic_weighted_kappa)}</span>
       <span>Macro F1: {num(m.macro_f1)}</span>

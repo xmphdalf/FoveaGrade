@@ -36,7 +36,7 @@ export default function PredictionTable({
               {showUser && <td className="table-td">{p.user_email}</td>}
               <td className="table-td max-w-48 truncate">{p.image_filename}</td>
               <td className="table-td">
-                {p.predicted_label ?? "–"} {p.is_stub && <Badge tone="amber">demo</Badge>}
+                {p.predicted_label ?? "-"} {p.is_stub && <Badge tone="amber">demo</Badge>}
               </td>
               <td className="table-td tabular-nums">{formatPercent(p.confidence)}</td>
               <td className="table-td">

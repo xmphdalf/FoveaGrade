@@ -60,7 +60,7 @@ export default function LoginPage() {
           />
         </div>
         <button className="btn-primary w-full" disabled={busy}>
-          {busy ? "Signing in…" : "Log in"}
+          {busy ? "Signing in..." : "Log in"}
         </button>
         <p className="text-center text-sm text-slate-600">
           New here?{" "}

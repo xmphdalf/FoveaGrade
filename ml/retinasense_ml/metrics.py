@@ -1,4 +1,4 @@
-"""Classification metrics (SRD §10.6, §19.2)."""
+"""Classification metrics (SRD section 10.6, section 19.2)."""
 
 import numpy as np
 from sklearn.metrics import (

@@ -41,14 +41,14 @@ Where each functional requirement from the SRD is implemented and tested. Paths 
 
 | SRD | How it is met |
 | --- | --- |
-| 14.1 Usability | one main action per page, upload with preview, Grad-CAM beside the original, error messages from SRD §20 |
+| 14.1 Usability | one main action per page, upload with preview, Grad-CAM beside the original, error messages from SRD section 20 |
 | 14.2 Performance | validation before any model work, model loaded once at startup, inference time stored per prediction and measured in `evaluate.py` |
 | 14.3 Security | see the Security section of [architecture.md](architecture.md) |
 | 14.4 Reliability | failed analyses roll back and delete their files (`test_failed_analysis_leaves_no_files`); missing files return 404 instead of crashing |
 | 14.5 Maintainability | separate `frontend/`, `backend/`, `ml/`; settings in `.env`; lint and format checks in CI |
 | 14.6 Compatibility | plain React and Tailwind with no browser-specific features; still to be checked by hand in Chrome, Edge and Firefox at laptop and desktop sizes |
 
-## Success criteria (SRD §29)
+## Success criteria (SRD section 29)
 
 | # | Criterion | Status |
 | --- | --- | --- |

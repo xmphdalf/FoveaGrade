@@ -34,7 +34,7 @@ export default function UserDashboard() {
         <h2 className="mb-3 text-lg font-semibold">Prediction history</h2>
         <ErrorBox>{error}</ErrorBox>
         {loading ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <p className="text-sm text-slate-500">Loading...</p>
         ) : (
           <PredictionTable rows={rows} linkTo={(p) => `/predictions/${p.id}`} />
         )}

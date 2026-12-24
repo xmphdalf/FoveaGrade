@@ -33,7 +33,7 @@ export default function RadiologistDashboard() {
         </div>
         <ErrorBox>{error}</ErrorBox>
         {loading ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <p className="text-sm text-slate-500">Loading...</p>
         ) : (
           <PredictionTable
             rows={data ?? []}

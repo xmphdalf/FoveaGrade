@@ -42,7 +42,7 @@ export default function Layout() {
           </div>
           <div className="flex items-center gap-3 text-sm">
             <span className="hidden text-slate-600 sm:inline">
-              {user.full_name} · <span className="font-medium">{ROLE_LABEL[user.role]}</span>
+              {user.full_name} | <span className="font-medium">{ROLE_LABEL[user.role]}</span>
             </span>
             <button
               className="btn-secondary"

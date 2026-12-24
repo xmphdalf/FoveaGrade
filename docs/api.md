@@ -77,7 +77,7 @@ A result looks like this (shortened):
 | Method and path | Notes |
 | --- | --- |
 | `GET /radiologist/reviews?status=pending` | analyses this radiologist has not reviewed. `reviewed` shows their history, `all` shows both. |
-| `POST /radiologist/reviews` | `prediction_id`, `image_quality` (`acceptable`, `poor`, `ungradable`), optional `agrees_with_ai`, `final_class` (0–4), `notes` |
+| `POST /radiologist/reviews` | `prediction_id`, `image_quality` (`acceptable`, `poor`, `ungradable`), optional `agrees_with_ai`, `final_class` (0-4), `notes` |
 
 ## Other
 
@@ -89,7 +89,7 @@ A result looks like this (shortened):
 
 ## Errors
 
-Errors come back as `{"detail": "message"}`, using the wording from SRD §20:
+Errors come back as `{"detail": "message"}`, using the wording from SRD section 20:
 
 | Status | When | Message |
 | --- | --- | --- |
