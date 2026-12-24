@@ -1,4 +1,4 @@
-"""The five DR severity classes from SRD 10.3, in model output order."""
+"""The five DR severity classes, in model output order."""
 
 DR_CLASSES: list[str] = [
     "No Diabetic Retinopathy",

@@ -19,7 +19,7 @@ def get_profile(user: User = Depends(get_current_user)):
 def update_profile(
     body: ProfileUpdate, user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ):
-    """FR-17. Only name and phone are user-editable; email and role are not."""
+    """Only name and phone are user-editable; email and role are not."""
     if body.full_name is not None:
         user.full_name = body.full_name.strip()
     if "phone" in body.model_fields_set:

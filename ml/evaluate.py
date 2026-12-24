@@ -4,7 +4,7 @@
 
 Writes results/<run name>/: metrics.json, confusion_matrix.png, predictions.csv,
 and copies the headline numbers into the model's model_card.json, which the web app shows
-to admins (FR-23).
+to admins.
 """
 
 import argparse

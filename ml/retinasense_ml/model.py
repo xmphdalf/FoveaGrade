@@ -1,4 +1,4 @@
-"""EfficientNet-B0 with a 5-class head (transfer learning, SRD section 15/section 22).
+"""EfficientNet-B0 with a 5-class head (transfer learning).
 
 backend/app/ai/model_def.py builds the same network for inference; keep the two in step.
 """

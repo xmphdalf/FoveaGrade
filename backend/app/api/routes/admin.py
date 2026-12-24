@@ -25,7 +25,7 @@ def list_users(
     search: str | None = Query(None, max_length=100),
     db: Session = Depends(get_db),
 ):
-    """FR-19."""
+    """List accounts, optionally filtered by role or search text."""
     stmt = select(User).join(User.role).order_by(User.created_at.desc())
     if role:
         stmt = stmt.where(Role.name == role)
@@ -58,7 +58,7 @@ def set_user_status(
     admin: User = Depends(require_roles(RoleName.ADMIN)),
     db: Session = Depends(get_db),
 ):
-    """FR-20."""
+    """Activate or deactivate an account."""
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, errors.NOT_FOUND)
@@ -76,7 +76,7 @@ def monitor_predictions(
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
 ):
-    """FR-21."""
+    """All analyses, newest first, with the uploader's email."""
     rows = db.scalars(
         select(Prediction)
         .order_by(Prediction.created_at.desc(), Prediction.id.desc())
@@ -88,7 +88,7 @@ def monitor_predictions(
 
 @router.get("/stats", response_model=AdminStats)
 def stats(db: Session = Depends(get_db)):
-    """FR-18, FR-22."""
+    """Counts for the admin dashboard."""
     by_role = dict(
         db.execute(select(Role.name, func.count(User.id)).join(User.role).group_by(Role.name)).all()
     )
@@ -119,5 +119,5 @@ def stats(db: Session = Depends(get_db)):
 
 @router.get("/models", response_model=list[ModelVersionOut])
 def model_versions(db: Session = Depends(get_db)):
-    """FR-23."""
+    """Model versions and their recorded evaluation results."""
     return db.scalars(select(ModelVersion).order_by(ModelVersion.created_at.desc())).all()

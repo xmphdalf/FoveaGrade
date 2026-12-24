@@ -44,8 +44,8 @@ names of the heatmap and overlay PNGs.
 radiologist agrees with the AI, their final class and label, notes, reviewer and time. A
 radiologist can review a given prediction only once.
 
-**revoked_tokens**: tokens ended by logout, kept until they would have expired anyway. This is
-the only table not listed in SRD section 11; without it, logout could not invalidate a JWT.
+**revoked_tokens**: tokens ended by logout, kept until they would have expired anyway. Without
+this table, logout could not invalidate a JWT.
 
 Deleting a user deletes their images, predictions and everything attached to them
 (`ON DELETE CASCADE`). The app itself never deletes users; admins deactivate them instead.

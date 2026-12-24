@@ -1,4 +1,4 @@
-"""Grad-CAM explanations (SRD 10.5, FR-14, FR-27).
+"""Grad-CAM explanations for predictions.
 
 How it works:
   1. Hooks on the last convolutional block (EfficientNet-B0 `features.8`) record its

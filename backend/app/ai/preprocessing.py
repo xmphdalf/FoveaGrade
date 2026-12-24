@@ -1,6 +1,6 @@
-"""Image validation and preprocessing (SRD 10.2, FR-09).
+"""Image validation and preprocessing.
 
-Validation runs before any AI work, so invalid uploads are rejected cheaply (SRD 14.2).
+Validation runs before any AI work, so invalid uploads are rejected cheaply.
 If experiments show that fundus-specific steps help (circular crop, CLAHE, Ben Graham
 contrast normalisation), add them here AND in ml/retinasense_ml/transforms.py, then retrain.
 """

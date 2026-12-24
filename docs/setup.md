@@ -1,7 +1,7 @@
 # Setup
 
 There are two ways to run the project. For day-to-day work, run the backend and frontend on
-your machine and only the database in Docker (or a local PostgreSQL). For the demo, or if you
+your machine and only the database in Docker (or a local PostgreSQL). For a quick demo, or if you
 just want to see it working, run everything in Docker.
 
 ## 1. Configuration

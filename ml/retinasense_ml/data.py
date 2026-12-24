@@ -9,7 +9,7 @@ Standard label CSV used by every script (one row per image):
 - image:      file name relative to the images folder
 - label:      DR grade 0-4 (see config.CLASS_NAMES)
 - patient_id: optional, but use it whenever the dataset has it (EyePACS has two eyes per
-              patient). Splits then keep all of a patient's images on one side (SRD section 21).
+              patient). Splits then keep all of a patient's images on one side.
 
 `prepare_labels.py` converts common public dataset formats into this layout.
 """

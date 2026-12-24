@@ -1,4 +1,4 @@
-"""initial schema: SRD section 11 entities, plus seeded roles
+"""initial schema: all tables, plus seeded roles
 
 Revision ID: 0001
 Revises: (none)
@@ -174,7 +174,7 @@ def upgrade() -> None:
     )
     # ### end Alembic commands ###
 
-    # Seed the three roles from SRD section 5.
+    # Seed the three user roles.
     op.bulk_insert(
         roles_table,
         [

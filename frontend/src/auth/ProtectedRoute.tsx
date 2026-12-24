@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import type { Role } from "../lib/types";
 import { homeForRole, useAuth } from "./AuthContext";
 
-/** Requires login; with `roles`, also requires one of those roles (FR-06). */
+/** Requires login; with `roles`, also requires one of those roles. */
 export function ProtectedRoute({ roles }: { roles?: Role[] }) {
   const { user, loading } = useAuth();
   const location = useLocation();

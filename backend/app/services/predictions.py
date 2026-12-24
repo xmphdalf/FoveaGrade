@@ -12,7 +12,7 @@ from app.schemas.prediction import (
 
 
 def can_view(user: User, prediction: Prediction) -> bool:
-    """Owners see their own records; admins and radiologists see all (SRD 14.3, 18)."""
+    """Owners see their own records; admins and radiologists see all."""
     return prediction.user_id == user.id or user.role_name in (
         RoleName.ADMIN,
         RoleName.RADIOLOGIST,

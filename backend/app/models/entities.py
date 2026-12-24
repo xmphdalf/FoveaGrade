@@ -62,7 +62,7 @@ class User(Base):
 
 
 class RevokedToken(Base):
-    """Access tokens invalidated by logout (FR-05). Rows can be purged after expires_at."""
+    """Access tokens invalidated by logout. Rows can be purged after expires_at."""
 
     __tablename__ = "revoked_tokens"
 
@@ -80,7 +80,7 @@ class ModelVersion(Base):
     version: Mapped[str] = mapped_column(String(50))
     architecture: Mapped[str | None] = mapped_column(String(100))
     description: Mapped[str | None] = mapped_column(Text)
-    # JSON text with actual evaluation results once the model is trained (SRD 10.6).
+    # JSON text with actual evaluation results once the model is trained.
     evaluation_metrics: Mapped[str | None] = mapped_column(Text)
     is_stub: Mapped[bool] = mapped_column(Boolean, default=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -165,7 +165,7 @@ class ClassProbability(Base):
 
 
 class Explanation(Base):
-    """Grad-CAM output for a prediction (SRD 10.5, 12)."""
+    """Grad-CAM output for a prediction."""
 
     __tablename__ = "explanations"
 

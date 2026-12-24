@@ -15,7 +15,7 @@ This file is the how-to.
 | `make_sample_data.py` | draws a tiny fake dataset so you can check the scripts run |
 | `notebooks/train_on_kaggle.ipynb` | the full run on a free Kaggle GPU |
 | `retinasense_ml/` | code shared by the scripts |
-| `DATASET_CARD.md` | to fill in before training (SRD section 21) |
+| `DATASET_CARD.md` | to fill in before training |
 
 ## Set up
 
@@ -39,7 +39,7 @@ python -m pytest tests
 ```
 
 The sample images are coloured circles with dots. The resulting numbers mean nothing and must
-not go in the report.
+not be quoted anywhere.
 
 ## Training for real
 
@@ -84,4 +84,5 @@ Copy `models/run1/best.pt` and `models/run1/model_card.json` to the machine runn
 backend and follow "Using a trained model" in [docs/setup.md](../docs/setup.md).
 
 `data/` and `models/` are ignored by git because they are too large. Commit `results/run1/`
-(metrics and confusion matrix) and the filled-in `DATASET_CARD.md`, since the report needs them.
+(metrics and confusion matrix) and the filled-in `DATASET_CARD.md`, so the results can be traced back to
+the data they came from.

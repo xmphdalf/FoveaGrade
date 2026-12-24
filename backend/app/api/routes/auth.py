@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest, db: Session = Depends(get_db)):
-    """FR-01. Public registration always creates a regular User; admins create other roles."""
+    """Public registration always creates a regular User; admins create other roles."""
     if email_taken(db, body.email):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists.")
     user = create_user(
@@ -34,7 +34,7 @@ def register(body: RegisterRequest, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=TokenResponse)
 def login(body: LoginRequest, db: Session = Depends(get_db)):
-    """FR-02/03/04. One login for every role; the token carries the role."""
+    """One login for every role; the token carries the role."""
     user = db.scalar(select(User).where(func.lower(User.email) == body.email.lower()))
     if user is None or not verify_password(body.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, errors.INVALID_CREDENTIALS)
@@ -50,7 +50,7 @@ def login(body: LoginRequest, db: Session = Depends(get_db)):
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(payload: dict = Depends(get_token_payload), db: Session = Depends(get_db)):
-    """FR-05. Revokes the current token so it cannot be reused."""
+    """Revokes the current token so it cannot be reused."""
     expires_at = datetime.fromtimestamp(payload["exp"], tz=timezone.utc)
     now = datetime.now(timezone.utc)
     db.execute(delete(RevokedToken).where(RevokedToken.expires_at < now))  # housekeeping

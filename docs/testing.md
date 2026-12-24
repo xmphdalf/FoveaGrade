@@ -25,9 +25,9 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs the lint checks, 
 tests on PostgreSQL, the migration up and down, and the frontend build on every push and pull
 request.
 
-## Where each SRD section 19 item is tested
+## Coverage by area
 
-### 19.1 Functional
+### Functional
 
 | Area | Automated | Check by hand in the browser |
 | --- | --- | --- |
@@ -40,13 +40,13 @@ request.
 | Admin | `test_roles.py::test_admin_manages_users`, `test_admin_monitoring_and_stats` | create a radiologist, deactivate and reactivate someone, stats change |
 | Radiologist review | `test_radiologist_review_flow`, `test_review_validation` | after submitting, the item leaves "To review" and the review shows on the user's result |
 
-### 19.2 Model
+### Model
 
 Done by `ml/evaluate.py` once the model is trained: accuracy, per-class precision, recall and
-F1, kappa, confusion matrix, referable-DR sensitivity and specificity, inference time. The
-numbers go in the report exactly as it prints them.
+F1, kappa, confusion matrix, referable-DR sensitivity and specificity, inference time. Quote the
+numbers exactly as it prints them.
 
-### 19.3 API (Postman)
+### API (Postman)
 
 Import `postman/RetinaSense_AI.postman_collection.json`. In the collection variables, set
 `demoPassword` to the password you gave `seed_demo`, and `baseUrl` to `http://localhost:8000`
@@ -62,7 +62,7 @@ cd postman
 npx newman run RetinaSense_AI.postman_collection.json --env-var demoPassword=<password> --working-dir .
 ```
 
-| SRD case | Requests in the collection |
+| Case | Requests in the collection |
 | --- | --- |
 | Successful requests | register, login, profile, upload, history, detail, image, admin pages, review |
 | Invalid requests | duplicate email (409), duplicate review (409), invalid review values (422) |
@@ -73,14 +73,14 @@ npx newman run RetinaSense_AI.postman_collection.json --env-var demoPassword=<pa
 
 The collection registers a new user each time it runs, so it can be run repeatedly.
 
-### 19.4 Integration
+### Integration
 
 The whole chain was run with the Docker setup: frontend's nginx, backend, PostgreSQL and file
 storage, with the Postman collection sent through nginx at port 8080. All 46 checks passed.
 The real-model path (upload, prediction, Grad-CAM stored and served back) was also run against
 a live backend with a practice model.
 
-Still to do before the demo: the browser checks in the table above, and one more upload test
+Still to do: the browser checks in the table above, and one more upload test
 with the real trained model.
 
 ## Adding tests

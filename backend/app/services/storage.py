@@ -1,4 +1,4 @@
-"""Controlled file storage for fundus images and Grad-CAM outputs (SRD 12).
+"""Controlled file storage for fundus images and Grad-CAM outputs.
 
 Files live outside any public web root and are only served through authenticated API
 routes. Server-side names are random UUIDs, so users' files never overwrite each other.

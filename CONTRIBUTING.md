@@ -1,13 +1,13 @@
-# Working on RetinaSense AI
+# Contributing
 
-A few rules so five of us can work in one repository without stepping on each other.
+A few rules that keep the repository easy to work in.
 
 ## Branches and pull requests
 
 - `main` should always run. Nobody pushes to it directly.
 - Make a branch per piece of work: `feature/admin-search`, `fix/upload-size-error`,
   `ml/class-weights-experiment`, `docs/setup-windows`.
-- Open a pull request into `main` when it works. At least one other team member reviews it.
+- Open a pull request into `main` when it works. At least one other person reviews it.
   The CI checks (lint, tests, frontend build) must pass before merging.
 - Keep pull requests small. One feature or fix each is easier to review and to undo.
 
@@ -56,5 +56,5 @@ If you change the class list, the input size, or the preprocessing, change it in
 
 ## Reporting results
 
-Only put numbers in the report or presentation that came from `ml/evaluate.py` on the test
-split, and keep the `results/` folder that produced them.
+Only quote numbers that came from `ml/evaluate.py` on the test split, and keep the `results/`
+folder that produced them.

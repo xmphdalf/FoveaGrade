@@ -1,4 +1,4 @@
-"""User-facing error messages from SRD section 20, kept in one place."""
+"""User-facing error messages, kept in one place."""
 
 INVALID_IMAGE = "Please upload a valid supported retinal fundus image."
 UNSUPPORTED_FILE = "Unsupported file format."

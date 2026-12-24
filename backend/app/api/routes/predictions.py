@@ -57,7 +57,7 @@ def create_prediction(
     user: User = Depends(require_roles(RoleName.USER)),
     db: Session = Depends(get_db),
 ):
-    """FR-08 to FR-14: validate -> store -> preprocess -> predict -> Grad-CAM -> save.
+    """Validate -> store -> preprocess -> predict -> Grad-CAM -> save.
 
     A plain `def` endpoint, so FastAPI runs the model in a worker thread and the server
     stays responsive while an image is being analysed.
@@ -154,7 +154,7 @@ def list_my_predictions(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """FR-15. Only the caller's own history."""
+    """The caller's own history only."""
     rows = db.scalars(
         select(Prediction)
         .where(Prediction.user_id == user.id)
@@ -177,7 +177,7 @@ def _get_visible(db: Session, prediction_id: int, user: User) -> Prediction:
 def get_prediction(
     prediction_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ):
-    """FR-16."""
+    """One analysis with its probabilities, Grad-CAM and reviews."""
     p = _get_visible(db, prediction_id, user)
     return to_detail(p, include_user=user.role_name != RoleName.USER)
 

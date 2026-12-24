@@ -60,8 +60,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">
-        Academic capstone prototype. AI output is decision support only and does not replace professional
-        medical diagnosis.
+        Prototype. AI output is decision support only and does not replace professional medical diagnosis.
       </footer>
     </div>
   );

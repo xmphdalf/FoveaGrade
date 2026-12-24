@@ -10,7 +10,7 @@ inside the web app. The only things passed from one to the other are the weights
 
 ## Classes
 
-Model output index 0 to 4 maps to the SRD's five categories: No DR, Mild, Moderate, Severe,
+Model output index 0 to 4 maps to the five standard DR grades: No DR, Mild, Moderate, Severe,
 Proliferative. The list is defined in `backend/app/ai/labels.py` and `ml/retinasense_ml/config.py`.
 They must stay identical.
 
@@ -37,7 +37,7 @@ contrast normalisation. If experiments show they help, they must be added to bot
 
 ## Model
 
-EfficientNet-B0 from torchvision with ImageNet weights, which the SRD suggests. The original
+EfficientNet-B0 from torchvision with ImageNet weights. The original
 1000-class head is replaced with dropout (0.3) and a linear layer to 5 outputs.
 
 Training (`ml/train.py`):
@@ -57,8 +57,7 @@ Training (`ml/train.py`):
 `ml/split_data.py` makes one fixed 70/15/15 split, stratified by grade, and saves it to a CSV,
 so every training run and the final evaluation use the same images. When the label file has a
 `patient_id` column, all images of a patient go to the same split. Without that, the two eyes of
-one patient can end up in train and test, which inflates test scores (the data leakage the SRD
-warns about in section 21). APTOS 2019 does not provide patient ids; EyePACS does.
+one patient can end up in train and test, which inflates test scores (a common form of data leakage). APTOS 2019 does not provide patient ids; EyePACS does.
 
 ## Evaluation
 

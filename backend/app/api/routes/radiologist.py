@@ -22,7 +22,7 @@ def review_queue(
     user: User = Depends(radiologist_only),
     db: Session = Depends(get_db),
 ):
-    """FR-24, FR-26. `pending` = not yet reviewed by me; `reviewed` = my review history."""
+    """`pending` = not yet reviewed by me; `reviewed` = my review history."""
     mine = exists().where(
         RadiologistReview.prediction_id == Prediction.id,
         RadiologistReview.reviewer_id == user.id,
@@ -40,7 +40,7 @@ def review_queue(
 def submit_review(
     body: ReviewCreate, user: User = Depends(radiologist_only), db: Session = Depends(get_db)
 ):
-    """FR-25, FR-28, FR-29. Stores quality verdict, final grade, reviewer and timestamp."""
+    """Stores quality verdict, final grade, reviewer and timestamp."""
     prediction = db.get(Prediction, body.prediction_id)
     if prediction is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, errors.NOT_FOUND)

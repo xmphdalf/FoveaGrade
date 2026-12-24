@@ -88,7 +88,7 @@ export function AuthShell({
         <div className="mb-6 text-center">
           <img src="/favicon.svg" alt="" className="mx-auto mb-3 h-12 w-12" />
           <h1 className="text-2xl font-semibold text-slate-900">RetinaSense AI</h1>
-          <p className="text-sm text-slate-500">Diabetic retinopathy decision support (academic prototype)</p>
+          <p className="text-sm text-slate-500">Diabetic retinopathy decision support (prototype)</p>
         </div>
         <div className="card">
           <h2 className="text-lg font-semibold">{title}</h2>

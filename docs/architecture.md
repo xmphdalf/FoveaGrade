@@ -1,6 +1,6 @@
 # Architecture
 
-We kept the design to what the SRD asks for: one React frontend, one FastAPI backend, one
+The design is deliberately small: one React frontend, one FastAPI backend, one
 PostgreSQL database and a folder for image files. The AI code runs inside the backend process.
 There are no separate services.
 
@@ -20,7 +20,7 @@ Browser --> React app (Vite dev server, or nginx in Docker)
 
 | Folder | Contents |
 | --- | --- |
-| `app/core/` | settings from environment variables, password hashing, JWT, the error messages from SRD section 20 |
+| `app/core/` | settings from environment variables, password hashing, JWT, the user-facing error messages |
 | `app/db/` | SQLAlchemy engine and session |
 | `app/models/` | the tables (see database.md) |
 | `app/schemas/` | Pydantic request and response models |
@@ -64,8 +64,6 @@ The model is loaded once when the backend starts, not on every request.
 
 ## Security
 
-These are the measures behind SRD section 14.3 and section 18.
-
 **Passwords** are hashed with bcrypt and never returned by the API. Validation errors do not
 echo submitted values back, so a password typed into the wrong field is not reflected.
 
@@ -92,6 +90,6 @@ the token and shows them from memory.
 **Configuration** such as the database password and JWT secret comes from environment variables.
 The JWT secret has no default; the backend refuses to start without one.
 
-Known limitations, acceptable for a prototype but worth stating in the report: there is no
+Known limitations, acceptable for a prototype but worth knowing: there is no
 login rate limiting, no password reset by email, and a token in `localStorage` could be read by
 injected script if the frontend ever had an XSS bug.

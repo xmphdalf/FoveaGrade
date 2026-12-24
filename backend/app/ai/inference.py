@@ -1,6 +1,6 @@
 """Model inference behind one small interface.
 
-`get_predictor()` loads the model once per process (SRD 14.2: avoid repeated model loading).
+`get_predictor()` loads the model once per process, not on every request.
 Set AI_BACKEND=torch and MODEL_WEIGHTS_PATH to the trained best.pt to use the real model.
 """
 

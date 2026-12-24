@@ -1,4 +1,4 @@
-"""SQLAlchemy models for the logical entities in SRD section 11."""
+"""SQLAlchemy models for the application's tables."""
 
 from app.models.entities import (
     ClassProbability,

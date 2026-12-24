@@ -30,8 +30,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=f"{settings.app_name} API",
         version="0.1.0",
-        description="Academic diabetic retinopathy decision-support prototype. "
-        "Not a medical device.",
+        description="Diabetic retinopathy decision-support prototype. Not a medical device.",
         lifespan=lifespan,
     )
     app.add_middleware(

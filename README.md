@@ -1,12 +1,12 @@
 # RetinaSense AI
 
-RetinaSense AI is our MCA Capstone Project 1 (GLS University, 2026-27). It is a web app that
-takes a retinal fundus photo, grades it for diabetic retinopathy on the usual five-level scale
-(no DR, mild, moderate, severe, proliferative), and shows a Grad-CAM heatmap of the parts of the
-image the model relied on. Radiologists can then review each result and record their own grade.
+RetinaSense AI is a web app that takes a retinal fundus photo, grades it for diabetic
+retinopathy on the usual five-level scale (no DR, mild, moderate, severe, proliferative), and
+shows a Grad-CAM heatmap of the parts of the image the model relied on. Radiologists can then
+review each result and record their own grade.
 
-It is a student prototype for decision support. It is not a medical device and its output is
-not a diagnosis.
+It is a prototype for decision support. It is not a medical device and its output is not a
+diagnosis.
 
 ## Where things stand
 
@@ -14,10 +14,10 @@ The app is complete end to end: accounts for admins, users and radiologists, ima
 validation, results with probabilities and Grad-CAM, history, the radiologist review flow, and
 the admin dashboard. All automated tests and the Postman collection pass.
 
-What is still missing is a trained model. Until we train one (see [ml/README.md](ml/README.md)),
+What is still missing is a trained model. Until one is trained (see [ml/README.md](ml/README.md)),
 the backend runs with a placeholder predictor. Its results are marked "Demo output" in the app
-and `is_stub: true` in the API, and they mean nothing. We have no accuracy figures yet, and we
-will only report numbers that come out of `ml/evaluate.py`.
+and `is_stub: true` in the API, and they mean nothing. There are no accuracy figures yet; the
+only numbers worth quoting are the ones `ml/evaluate.py` produces on the test split.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ backend/        FastAPI app, database models, migrations, tests
 frontend/       React + TypeScript + Tailwind
 ml/             dataset preparation, training, evaluation, Kaggle notebook
 postman/        API test collection
-docs/           setup, architecture, database, API, AI pipeline, testing, demo plan
+docs/           setup, architecture, database, API, AI pipeline, testing
 ```
 
 ## Documentation
@@ -64,18 +64,4 @@ docs/           setup, architecture, database, API, AI pipeline, testing, demo p
 | [docs/ai-pipeline.md](docs/ai-pipeline.md) | working on preprocessing, the model or Grad-CAM |
 | [ml/README.md](ml/README.md) | training and evaluating the model |
 | [docs/testing.md](docs/testing.md) | running tests, or adding new ones |
-| [docs/requirements-traceability.md](docs/requirements-traceability.md) | checking an SRD requirement against the code |
-| [docs/demo-guide.md](docs/demo-guide.md) | preparing the final demonstration |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | before your first commit |
-
-## Team
-
-| Area | Main folders |
-| --- | --- |
-| AI/ML and model development | `ml/` |
-| Computer vision and Grad-CAM | `backend/app/ai/`, `ml/retinasense_ml/transforms.py` |
-| Backend and PostgreSQL | `backend/app/`, `backend/alembic/` |
-| Frontend | `frontend/src/` |
-| Integration, testing, Docker, docs | `backend/tests/`, `postman/`, `docker-compose.yml`, `docs/` |
-
-Everyone should be able to run the whole system, not just their own part.

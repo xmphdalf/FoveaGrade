@@ -1,4 +1,4 @@
-"""Role-based access (FR-06, SRD 14.3)."""
+"""Role-based access."""
 
 import pytest
 

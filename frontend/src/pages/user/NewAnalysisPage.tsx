@@ -32,7 +32,7 @@ export default function NewAnalysisPage() {
   function choose(f: File | undefined) {
     setError("");
     if (!f) return;
-    // FR-09: quick client-side checks; the server validates again.
+    // Quick client-side checks; the server validates again.
     if (!TYPES.includes(f.type))
       return setError("Unsupported file format. Please choose a JPEG or PNG image.");
     if (f.size > MAX_MB * 1024 * 1024)

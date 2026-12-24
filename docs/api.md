@@ -55,7 +55,7 @@ A result looks like this (shortened):
   ],
   "model_version": { "name": "efficientnet_b0", "version": "1.0.0", "is_stub": false },
   "reviews": [],
-  "disclaimer": "RetinaSense AI is an academic prototype and decision-support tool. ..."
+  "disclaimer": "RetinaSense AI is a prototype decision-support tool. ..."
 }
 ```
 
@@ -89,7 +89,7 @@ A result looks like this (shortened):
 
 ## Errors
 
-Errors come back as `{"detail": "message"}`, using the wording from SRD section 20:
+Errors come back as `{"detail": "message"}`, with these messages:
 
 | Status | When | Message |
 | --- | --- | --- |

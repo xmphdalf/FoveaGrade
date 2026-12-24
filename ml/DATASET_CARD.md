@@ -1,4 +1,4 @@
-# Dataset card (fill in before training, SRD section 21)
+# Dataset card (fill in before training)
 
 | Item | Value |
 | --- | --- |
